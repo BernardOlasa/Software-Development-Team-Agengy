@@ -80,7 +80,7 @@ const hooksEsperado = JSON.stringify({ ...hooks, hooks: { ...hooks.hooks, Subage
 
 const existentes = existsSync(dirAgentes) ? readdirSync(dirAgentes).filter(f => f.endsWith('.md')) : []
 const sobrando = existentes.filter(f => !esperados.has(f))
-const divergentes = [...esperados].filter(([f, c]) => !existsSync(join(dirAgentes, f)) || readFileSync(join(dirAgentes, f), 'utf8') !== c).map(([f]) => f)
+const divergentes = [...esperados].filter(([f, c]) => !existsSync(join(dirAgentes, f)) || readFileSync(join(dirAgentes, f), 'utf8').replace(/\r\n/g, '\n') !== c).map(([f]) => f)
 const hooksDivergente = readFileSync(arquivoHooks, 'utf8').replace(/\r\n/g, '\n') !== hooksEsperado
 
 if (verificar) {
