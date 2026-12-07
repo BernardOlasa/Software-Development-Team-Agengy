@@ -4,6 +4,17 @@ A Fábrica coordena sete equipes. O gerente atua no chat principal, e 22 perfis 
 
 ## Instalar ou atualizar
 
+### Claude Code
+
+Adicione este repositório como marketplace e instale o plugin:
+
+```text
+/plugin marketplace add BernardOlasa/Software-Development-Team-Agengy
+/plugin install fabrica-produto@fabrica-produto
+```
+
+O manifesto Claude fica em `.claude-plugin/plugin.json`; as skills são carregadas de `plugins/fabrica-produto/skills`. Para atualizar, use `/plugin` e selecione a atualização ou remova/reinstale o plugin após publicar uma nova versão.
+
 ### Pelo GitHub
 
 Clone o repositório uma vez. Para atualizar, entre na pasta, baixe a versão publicada e execute o gerenciador:

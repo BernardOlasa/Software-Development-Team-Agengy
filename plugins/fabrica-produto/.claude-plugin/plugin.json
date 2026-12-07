@@ -1,0 +1,10 @@
+{
+  "name": "fabrica-produto",
+  "version": "0.3.3",
+  "description": "Coordena entregas de software com análise multidisciplinar, Sprints e contexto local limitado.",
+  "author": {
+    "name": "BernardOlasa"
+  },
+  "homepage": "https://github.com/BernardOlasa/Software-Development-Team-Agengy",
+  "repository": "https://github.com/BernardOlasa/Software-Development-Team-Agengy"
+}
