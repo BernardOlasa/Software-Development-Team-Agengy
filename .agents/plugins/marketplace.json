@@ -1,6 +1,6 @@
 {
-  "name": "fabrica-produto-local",
-  "interface": { "displayName": "Product Development Factory local" },
+  "name": "Software-Development-Team-Agengy",
+  "interface": { "displayName": "Software-Development-Team-Agengy" },
   "plugins": [
     {
       "name": "fabrica-produto",

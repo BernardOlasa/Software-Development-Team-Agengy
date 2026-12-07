@@ -1,4 +1,4 @@
-# Product Development Factory for Codex and Claude Code
+# Software-Development-Team-Agengy
 
 The Factory coordinates seven delivery teams and two on-demand support teams. The manager works in the main chat, while 24 profiles provide the Scrum Master, specialist, Legal, and Economics roles. Use `$fabrica-conduzir` for delivery work or `$analisar-projeto` for a project audit. [Workflow](plugins/fabrica-produto/skills/fabrica-conduzir/references/fluxo.md) · [Sprint report template](plugins/fabrica-produto/skills/fabrica-conduzir/references/relatorio-sprint.md)
 
@@ -75,7 +75,7 @@ node plugins/fabrica-produto/scripts/resumo.mjs caminho/do/relatorio.md --orcame
 `-Acao Verificar` é somente leitura. Retorna JSON com versão esperada e instalada, estado habilitado, Node e diferenças por SHA-256 no cache do plugin e nos perfis. O código de saída 2 indica inconsistência. A verificação de arquivos é independente dos papéis expostos no chat.
 
 1. Abra um **novo chat** em um projeto de teste e confirme que as duas skills aparecem. Se necessário, reinicie o aplicativo Codex para atualizar recursos carregados.
-2. Peça `Use $analisar-projeto neste projeto. Faça uma inspeção em leitura e delegue uma verificação a fabrica_estagiario_qualidade. Informe se o perfil nativo foi acionado.`
+2. Peça `Use $analisar-projeto neste projeto. Faça uma inspeção em leitura e delegue uma verificação a fabrica_quality_intern. Informe se o perfil nativo foi acionado.`
 3. Se o papel ficar indisponível, confira `-Acao Verificar` e tente num chat novo. Durante o fallback, registre o papel executado, a limitação e o modelo efetivo, quando o host o informar.
 4. Consulte a ferramenta `consultar_criterios` para confirmar o MCP. Revise a confiança do hook em **Configurações → Hooks** antes de testar seu disparo. Node ausente, perfil indisponível e hook pendente são falhas distintas.
 

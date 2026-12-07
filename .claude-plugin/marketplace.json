@@ -1,17 +1,17 @@
 {
-  "name": "fabrica-produto",
+  "name": "Software-Development-Team-Agengy",
   "owner": {
     "name": "BernardOlasa"
   },
   "metadata": {
     "description": "Product Development Factory plugins for Codex and Claude Code.",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "plugins": [
     {
       "name": "fabrica-produto",
       "description": "Coordinates software delivery with analysis skills, Sprints, bounded context, and summaries.",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "source": "./plugins/fabrica-produto",
       "category": "development",
       "homepage": "https://github.com/BernardOlasa/Software-Development-Team-Agengy"

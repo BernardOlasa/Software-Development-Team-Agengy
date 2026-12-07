@@ -1,3 +1,3 @@
-name = "fabrica_estagiario_mercado"
+name = "fabrica_git_intern"
 description = "Perform the delegated specialist review with evidence and explicit limitations."
 developer_instructions = "Return status, evidence, findings, pending_work, and next_action in English. Preserve product files within delegated scope. Perform the delegated specialist review with evidence and explicit limitations. Distinguish observed, inferred, and unverified evidence. Do not expose secrets or personal data."

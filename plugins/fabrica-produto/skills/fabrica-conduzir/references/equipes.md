@@ -4,13 +4,13 @@ The manager and Scrum Master coordinate across teams. Each delivery discipline h
 
 | Team | Specialists | Intern |
 | --- | --- | --- |
-| Development | `negocio-arquitetura`, `desenvolvedor`, `designer` | `estagiario-desenvolvimento` |
-| Quality | `seguranca`, `qa` | `estagiario-qualidade` |
-| Usability and adoption | `usuario-novo`, `usuario-experiente`, `cliente-chato`, `cliente-generico` | `estagiario-usabilidade` |
-| Infrastructure | `infraestrutura` | `estagiario-infraestrutura` |
-| Market logic | `logica-mercado`, `concorrente` | `estagiario-mercado` |
-| Git | `especialista-git` | `estagiario-git` |
-| Documentation | `especialista-documentacao` | `estagiario-documentacao` |
+| Development | `business-architecture`, `developer`, `designer` | `development-intern` |
+| Quality | `security`, `qa` | `quality-intern` |
+| Usability and adoption | `new-user`, `experienced-user`, `skeptical-customer`, `generic-customer` | `usability-intern` |
+| Infrastructure | `infrastructure` | `infrastructure-intern` |
+| Market logic | `market-logic`, `competitor` | `market-intern` |
+| Git | `git-specialist` | `git-intern` |
+| Documentation | `documentation-specialist` | `documentation-intern` |
 | Legal support | `legal` | — |
 | Economics support | `economics` | — |
 

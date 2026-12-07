@@ -1,9 +1,9 @@
 {
-  "description": "Orienta o retorno interno dos especialistas da Fábrica de Produto.",
+  "description": "Guides the internal return format for Product Development Factory specialists.",
   "hooks": {
     "SubagentStart": [
       {
-        "matcher": "^fabrica_(cliente_chato|cliente_generico|concorrente|desenvolvedor|designer|especialista_documentacao|especialista_git|estagiario_desenvolvimento|estagiario_documentacao|estagiario_git|estagiario_infraestrutura|estagiario_mercado|estagiario_qualidade|estagiario_usabilidade|infraestrutura|logica_mercado|negocio_arquitetura|qa|scrum_master|seguranca|usuario_experiente|usuario_novo)$",
+        "matcher": "^fabrica_(business_architecture|competitor|designer|developer|development_intern|documentation_intern|documentation_specialist|economics|experienced_user|generic_customer|git_intern|git_specialist|infrastructure|infrastructure_intern|legal|market_intern|market_logic|new_user|qa|quality_intern|scrum_master|security|skeptical_customer|usability_intern)$",
         "hooks": [
           {
             "type": "command",
