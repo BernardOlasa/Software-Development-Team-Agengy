@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "criterios": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./scripts/criterios-mcp.mjs"],
+      "cwd": "."
+    }
+  }
+}
