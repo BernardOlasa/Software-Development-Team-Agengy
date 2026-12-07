@@ -6,7 +6,9 @@ const criteria = {
   usabilidade: 'Verify that users can complete the main tasks and recover from errors. Include accessibility when applicable.',
   seguranca: 'Review access controls, data flows, secrets, and input/output risks in the code.',
   agilidade: 'When relevant, verify latency, efficiency, or performance hypotheses with evidence.',
-  visual: 'Check consistency, readability, interface states, and responsiveness for the product.'
+  visual: 'Check consistency, readability, interface states, and responsiveness for the product.',
+  juridico: 'Identify applicable internet, privacy, consumer, contract, intellectual property, accessibility, cybersecurity, and cross-border requirements by country and globally. Distinguish requirements from assumptions and recommend qualified counsel when interpretation is material.',
+  economia: 'Build transparent low, expected, and high budget scenarios covering scope, people, vendors, tools, infrastructure, licenses, operations, maintenance, updates, risks, and lifecycle costs. Cite assumptions and avoid invented prices.'
 }
 
 const tool = {

@@ -6,7 +6,7 @@ Choose by task and record role, level, effective or unconfirmed model, and fallb
 | --- | --- | --- |
 | Light | Generic customers, intern hypotheses, and inventories | Claude Haiku or the active provider equivalent |
 | Standard | Scrum, routine implementation, documentation, design, and QA | Claude Sonnet or the active provider equivalent |
-| Advanced | Complex architecture, defensive security, critical infrastructure, or conflicting evidence | Claude Opus or the active provider equivalent |
+| Advanced | Complex architecture, defensive security, critical infrastructure, legal interpretation, economics, or conflicting evidence | Claude Opus or the active provider equivalent |
 
 Use per-call selection when the host supports it. If a profile has a fixed model, choose another suitable profile or inherit the model when necessary and record the difference. In Codex, use the list available from the active provider. With one model, preserve roles and vary context and effort when possible. Prefer context selected by `contexto.mjs` and short returns using `status`, `evidencias`, `achados`, `pendencias`, and `proxima_acao`.
 

@@ -1,6 +1,6 @@
 # Product Development Factory for Codex and Claude Code
 
-The Factory coordinates seven teams. The manager works in the main chat, while 22 profiles provide the Scrum Master and specialist roles. Use `$fabrica-conduzir` for delivery work or `$analisar-projeto` for a project audit. [Workflow](plugins/fabrica-produto/skills/fabrica-conduzir/references/fluxo.md) · [Sprint report template](plugins/fabrica-produto/skills/fabrica-conduzir/references/relatorio-sprint.md)
+The Factory coordinates seven delivery teams and two on-demand support teams. The manager works in the main chat, while 24 profiles provide the Scrum Master, specialist, Legal, and Economics roles. Use `$fabrica-conduzir` for delivery work or `$analisar-projeto` for a project audit. [Workflow](plugins/fabrica-produto/skills/fabrica-conduzir/references/fluxo.md) · [Sprint report template](plugins/fabrica-produto/skills/fabrica-conduzir/references/relatorio-sprint.md)
 
 All specifications, skills, references, profiles, templates, hooks, MCP messages, and reports are written in English for universal reuse. The manager must answer each user in the language used by that user, while preserving technical identifiers and evidence.
 
