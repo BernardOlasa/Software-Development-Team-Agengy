@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Plugins da Fábrica de Produto para Codex e Claude Code.",
-    "version": "0.3.3"
+    "version": "0.3.4"
   },
   "plugins": [
     {
       "name": "fabrica-produto",
       "description": "Coordena entregas de software com skills de análise, Sprints, contexto limitado e resumos.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "source": "./plugins/fabrica-produto",
       "category": "development",
       "homepage": "https://github.com/BernardOlasa/Software-Development-Team-Agengy"

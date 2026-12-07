@@ -1,6 +1,6 @@
 {
   "name": "fabrica-produto",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Orquestra equipes em ciclos verificáveis com seleção e orçamento local de contexto.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
