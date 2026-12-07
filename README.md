@@ -23,7 +23,7 @@ Add this repository as a marketplace and install the plugin:
 /plugin install fabrica-produto@fabrica-produto
 ```
 
-The Claude manifest is `.claude-plugin/plugin.json`; skills are loaded from `plugins/fabrica-produto/skills`. To update, use `/plugin` and select the update, or remove and reinstall the plugin after a new release.
+The Claude manifest is `.claude-plugin/plugin.json`; skills are loaded from `plugins/fabrica-produto/skills`. The specialists are Claude agents in `plugins/fabrica-produto/agents`, generated from the Codex TOML profiles: after adding or changing a profile, run `node gerar-agentes-claude.mjs` (it also updates the hook matcher) and check with `node gerar-agentes-claude.mjs --verificar`. To update, use `/plugin` and select the update, or remove and reinstall the plugin after a new release.
 
 ### From GitHub
 

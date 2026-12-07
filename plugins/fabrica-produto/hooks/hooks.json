@@ -3,7 +3,7 @@
   "hooks": {
     "SubagentStart": [
       {
-        "matcher": "^fabrica_(business_architecture|competitor|designer|developer|development_intern|documentation_intern|documentation_specialist|economics|experienced_user|generic_customer|git_intern|git_specialist|infrastructure|infrastructure_intern|legal|market_intern|market_logic|new_user|qa|quality_intern|scrum_master|security|skeptical_customer|usability_intern)$",
+        "matcher": "^(fabrica-produto:)?fabrica_(business_architecture|competitor|designer|developer|development_intern|documentation_intern|documentation_specialist|economics|experienced_user|generic_customer|git_intern|git_specialist|infrastructure|infrastructure_intern|legal|market_intern|market_logic|new_user|qa|quality_intern|scrum_master|security|skeptical_customer|usability_intern)$",
         "hooks": [
           {
             "type": "command",

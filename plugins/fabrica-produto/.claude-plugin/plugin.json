@@ -1,6 +1,6 @@
 {
   "name": "fabrica-produto",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Coordinates software delivery with multidisciplinary analysis, Sprints, and bounded local context.",
   "author": {
     "name": "BernardOlasa"
