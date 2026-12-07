@@ -1,8 +1,8 @@
-# Registro de Sprints
+# Sprint state log
 
-Use Node.js 22+ e o script `scripts/sprint.mjs` do pacote em um sistema de arquivos local com suporte a hard links, como NTFS. Escolha um diretório novo por execução, como `docs/fabrica/nome-projeto/data-nome-da-tarefa`. Em um diagnóstico em leitura, mantenha o diretório e os relatórios fora do produto auditado. Guarde o caminho no relatório inicial e nos checkpoints. Duas execuções simultâneas precisam de diretórios diferentes. A cópia portátil tem o script na raiz. Preserve somente as referências e evidências necessárias, com segredos e dados pessoais redigidos.
+Use Node.js 22+ and the package `scripts/sprint.mjs` on a local filesystem that supports hard links, such as NTFS. Choose a new directory per execution, such as `docs/factory/project-name/task-name`. In a read-only audit, keep the directory and reports outside the audited product. Store the path in the initial report and checkpoints. Concurrent executions need different directories. The portable copy has the script at its root. Preserve only necessary references and evidence, with secrets and personal data redacted.
 
-Execute as operações abaixo usando o caminho absoluto do script e do diretório quando necessário.
+Run the operations below using absolute script and directory paths when necessary.
 
 ```text
 node sprint.mjs "<execução>" iniciar --acordo "<acordo.md>" --confirmacao "<referência do aceite explícito>"
@@ -13,8 +13,8 @@ node sprint.mjs "<execução>" publicar --sprint N --comprovante "<referência d
 node sprint.mjs "<execução>" encerrar --sprint N
 ```
 
-Em diagnóstico, acrescente `--analise` ao comando `iniciar`. Substitua `N` pelo número informado por `abrir` ou `status`. O script valida o relatório no modo da execução. Abra cada Sprint antes de implementar e publique a cópia arquivada indicada por `sprintAtual.relatorio.arquivo`. O comprovante é uma referência oferecida pelo host ou um atestado do gerente baseado em mensagem observada, com chat, Sprint e identificação da mensagem quando disponível. O script registra a declaração do gerente. A comprovação de que a mensagem apareceu na interface depende da evidência do host.
+For an audit, add `--analise` to `iniciar`. Replace `N` with the number returned by `abrir` or `status`. The script validates the report in the execution mode. Open each Sprint before implementation and publish the archived copy at `sprintAtual.relatorio.arquivo`. The receipt is a host reference or a manager attestation based on an observed message, including chat, Sprint, and message ID when available. The script records the manager declaration. Proof that the message appeared in the interface depends on host evidence.
 
-Após interrupção, leia `status`. Se o relatório foi validado e a mensagem estiver ausente ou não puder ser confirmada, publique o relatório arquivado e só depois registre o comprovante. Se a mensagem já estiver visível no histórico, registre a referência que observou. Abra outro Sprint somente após esse registro. Se o host só exibir a resposta final, volte em um novo turno antes de registrar a publicação e continuar.
+After interruption, read `status`. If the report was validated and the message is absent or cannot be confirmed, publish the archived report and only then record the receipt. If the message is visible in history, record the reference you observed. Open another Sprint only after this record. If the host shows only the final response, return in a new turn before recording publication and continuing.
 
-Quando arquivos ou Node estiverem indisponíveis, inclua identificador, acordo confirmado, número, estado, pendências e próxima ação em cada relatório no chat. Retome pela mensagem publicada. Declare controle manual.
+When files or Node are unavailable, include the ID, confirmed agreement, number, state, pending work, and next action in every chat report. Resume from the published message. Declare manual control.

@@ -7,7 +7,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
-const usage = `Uso: node sprint.mjs <diretório-da-execução> <comando>
+const usage = `Usage: node sprint.mjs <execution-directory> <command>
 
   iniciar --acordo <arquivo.md> --confirmacao <referência-do-aceite> [--analise]
   status
@@ -16,8 +16,8 @@ const usage = `Uso: node sprint.mjs <diretório-da-execução> <comando>
   publicar --sprint <número> --comprovante <referência-ou-atestado-da-mensagem>
   encerrar --sprint <número>
 
-Registre a publicação somente depois de enviar o relatório completo no chat.
-O comprovante registra uma declaração do operador. O script não consulta o chat.
+Record publication only after sending the complete report in the chat.
+The receipt records an operator declaration. The script does not query the chat.
 `
 
 const commands = {
@@ -30,12 +30,12 @@ const commands = {
 }
 
 const nextAction = {
-  'nao-iniciada': 'Confirme o acordo com o usuário e execute iniciar.',
-  alinhada: 'Abra o primeiro Sprint.',
-  aberto: 'Prepare o relatório e execute validar.',
-  validado: 'Envie o relatório completo no chat e então execute publicar.',
-  publicado: 'Abra o próximo Sprint ou encerre a execução.',
-  encerrada: 'A execução está encerrada.'
+  'nao-iniciada': 'Confirm the agreement with the user and run iniciar.',
+  alinhada: 'Open the first Sprint.',
+  aberto: 'Prepare the report and run validar.',
+  validado: 'Send the complete report in the chat, then run publicar.',
+  publicado: 'Open the next Sprint or close the execution.',
+  encerrada: 'The execution is closed.'
 }
 
 function assert(condition, message) {
@@ -202,7 +202,7 @@ function firstVisibleLine(content) {
 }
 
 function validateReport(content, mode, root, sprint) {
-  const title = /^# Relatório de Sprint[ \t]+(\d+)(?:[ \t]+\S.*|[·—–:][ \t]*\S.*)?[ \t]*$/
+  const title = /^# (?:Sprint Report|Relatório de Sprint)[ \t]+(\d+)(?:[ \t]+\S.*|[·—–:][ \t]*\S.*)?[ \t]*$/
     .exec(firstVisibleLine(content))
   assert(title && Number(title[1]) === sprint,
     `O primeiro título visível deve ser # Relatório de Sprint ${String(sprint).padStart(3, '0')}.`)

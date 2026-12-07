@@ -1,12 +1,12 @@
 {
   "name": "fabrica-produto",
-  "version": "0.3.4",
-  "description": "Orquestra equipes em ciclos verificáveis com seleção e orçamento local de contexto.",
+  "version": "0.4.0",
+  "description": "Coordinates delivery teams through verifiable cycles with local context selection and budgeting.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "hooks": "./hooks/hooks.json",
   "interface": {
-    "displayName": "Fábrica de Produto",
-    "shortDescription": "Coordenação de entregas de software e produto"
+    "displayName": "Product Development Factory",
+    "shortDescription": "Software and product delivery coordination"
   }
 }

@@ -1,10 +1,12 @@
 ---
 name: fabrica-conduzir
-description: Conduz uma entrega da Fábrica de Produto no Codex, com quiz, delegação mínima e relatórios verificáveis por Sprint.
+description: Leads a Product Development Factory delivery with a quiz, minimal delegation, and verifiable Sprint reports.
 ---
 
-# Conduzir uma entrega
+# Lead a delivery
 
-Assuma o papel de gerente na sessão principal. Leia o [fluxo](references/fluxo.md), o [mapa de equipes](references/equipes.md) e a [seleção de modelos](references/modelos.md) sob demanda. Para reduzir contexto, comece por `node scripts/contexto.mjs <raiz> --consulta "<tarefa>" --orcamento 4000` e use `node scripts/resumo.mjs <relatorio.md> --orcamento 1200` nas retomadas. Use a solicitação em andamento e consulte o MCP `consultar_criterios` quando disponível.
+Act as the manager in the main session. Read the [workflow](references/fluxo.md), [team map](references/equipes.md), and [model selection](references/modelos.md) on demand. To reduce context, start with `node scripts/contexto.mjs <root> --consulta "<task>" --orcamento 4000` and use `node scripts/resumo.mjs <report.md> --orcamento 1200` when resuming. Use the active request and consult the `consultar_criterios` MCP tool when available.
 
-Para delegar, converta cada papel da tabela para `fabrica_<papel>` com sublinhados, como `fabrica_scrum_master`. Selecione primeiro um responsável sênior por equipe afetada; acione estagiário somente quando houver hipótese independente, risco novo ou lacuna que o sênior não consiga fechar. Não carregue perfis não selecionados. A ativação explícita autoriza as delegações pertinentes dentro das regras do ambiente. Se a sessão recusar um nome, use o [perfil TOML](especialistas/) no fallback permitido e registre a substituição. Um chat novo pode expor perfis de uma atualização recente. Publique os relatórios completos e use o [registro de Sprints](references/estado-sprint.md) antes de abrir o próximo. Para investigação multidisciplinar, use [analisar-projeto](../analisar-projeto/SKILL.md).
+For delegation, convert each table role to `fabrica_<role>` with underscores, such as `fabrica_scrum_master`. Select one senior owner per affected team first; activate an intern only for an independent hypothesis, a new risk, or a gap the senior cannot close. Do not load unselected profiles. Explicit activation authorizes relevant delegation within the host rules. If the session rejects a name, use the [TOML profile](especialistas/) through the permitted fallback and record the substitution. A new chat may expose profiles from a recent update. Publish complete reports and use the [Sprint state log](references/estado-sprint.md) before opening the next Sprint. For multidisciplinary investigation, use [analisar-projeto](../analisar-projeto/SKILL.md).
+
+All internal specifications, delegated instructions, evidence, profiles, templates, and reports are canonical English. The manager must translate the final user-facing response into the language used by the current user, without translating identifiers, commands, file paths, or evidence values.

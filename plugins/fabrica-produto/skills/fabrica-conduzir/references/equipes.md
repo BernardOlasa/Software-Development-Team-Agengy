@@ -1,15 +1,15 @@
-# Equipes
+# Teams
 
-Gerente e Scrum Master coordenam transversalmente. Cada equipe disciplinar tem um estagiário.
+The manager and Scrum Master coordinate across teams. Each discipline has an intern.
 
-| Equipe | Especialistas | Estagiário |
+| Team | Specialists | Intern |
 | --- | --- | --- |
-| Desenvolvimento | `negocio-arquitetura`, `desenvolvedor`, `designer` | `estagiario-desenvolvimento` |
-| Qualidade | `seguranca`, `qa` | `estagiario-qualidade` |
-| Usabilidade e adoção | `usuario-novo`, `usuario-experiente`, `cliente-chato`, `cliente-generico` | `estagiario-usabilidade` |
-| Infraestrutura | `infraestrutura` | `estagiario-infraestrutura` |
-| Lógica de Mercado | `logica-mercado`, `concorrente` | `estagiario-mercado` |
+| Development | `negocio-arquitetura`, `desenvolvedor`, `designer` | `estagiario-desenvolvimento` |
+| Quality | `seguranca`, `qa` | `estagiario-qualidade` |
+| Usability and adoption | `usuario-novo`, `usuario-experiente`, `cliente-chato`, `cliente-generico` | `estagiario-usabilidade` |
+| Infrastructure | `infraestrutura` | `estagiario-infraestrutura` |
+| Market logic | `logica-mercado`, `concorrente` | `estagiario-mercado` |
 | Git | `especialista-git` | `estagiario-git` |
-| Documentação | `especialista-documentacao` | `estagiario-documentacao` |
+| Documentation | `especialista-documentacao` | `estagiario-documentacao` |
 
-Acione Concorrente para desafiar a comparação por tarefa com evidências externas e Cliente Chato para testar a permanência no sistema anterior. Use clientes genéricos como simulações independentes, com personas e objetivos diferentes. Git revisa histórico local e evidência de remediação já fornecida. Documentação confronta os materiais existentes com a implementação.
+Activate Competitor to challenge task comparisons with external evidence and Skeptical Customer to test retention of the previous system. Use generic customers as independent simulations with different personas and goals. Git reviews local history and supplied remediation evidence. Documentation compares existing materials with implementation.

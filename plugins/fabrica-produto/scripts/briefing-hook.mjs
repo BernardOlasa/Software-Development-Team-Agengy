@@ -6,7 +6,7 @@ if (event.hook_event_name === 'SubagentStart') {
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: {
       hookEventName: 'SubagentStart',
-      additionalContext: 'Retorne ao gerente somente: status, evidências, achados, pendências e próxima_ação. Marque observado/inferido/não_verificado. Omita segredos e dados pessoais.'
+      additionalContext: 'Return only: status, evidence, findings, pending_work, and next_action. Mark observed/inferred/unverified. Omit secrets and personal data.'
     }
   }) + '\n')
 }

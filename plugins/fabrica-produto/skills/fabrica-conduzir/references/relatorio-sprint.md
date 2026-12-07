@@ -1,67 +1,67 @@
-# Relatório de Sprint
+# Sprint Report
 
-## Meta e status
+## Goal and status
 
-<!-- Identificador único, modo, meta, status do ciclo, critérios de saída e estado do aceite. -->
+<!-- Unique identifier, mode, goal, cycle status, exit criteria, and acceptance state. -->
 
-## O que foi feito
+## Work completed
 
-<!-- Entregas, responsáveis, evidências reproduzíveis, testes e o que ficou sem verificação. -->
+<!-- Deliverables, owners, reproducible evidence, tests, and what remains unverified. -->
 
-## Erros e pendências
+## Errors and pending work
 
-<!-- Em condução, informe severidade, evidência, impacto, responsável e critério de correção.
-Em diagnóstico (--analise), comece o relatório com o título desta página na primeira linha de conteúdo. Pode acrescentar a identificação do Sprint.
-Se não houver achados, escreva apenas Sem achados. nesta seção. Caso contrário, use um bloco abaixo por achado, com ID único no formato FAB-01 e um valor para cada campo. Preencha os campos na mesma linha e mantenha os títulos e rótulos fora de trechos de código. Retire este comentário do relatório entregue.
+<!-- For delivery, report severity, evidence, impact, owner, and correction criterion.
+For analysis (--analise), begin the report with this page title as the first content line. A Sprint identifier may be added.
+If there are no findings, write only No findings. Otherwise, use one block below per finding, with a unique ID such as FAB-01 and a value for every field. Keep headings and labels outside code blocks. Remove this comment from the delivered report.
 
-### Achado · FAB-01
+### Finding · FAB-01
 
-- Área: área responsável pela análise
-- Estado: situação da verificação
-- Gravidade: gravidade atribuída
-- Confiança: grau de confiança da equipe
-- Evidência e localização: evidência redigida, com arquivo e linha ou referência ao teste
-- Impacto: consequência observada ou potencial
-- Responsável: papel sugerido para tratar o achado
-- Critério de correção: resultado observável que comprova a correção
+- Area: area responsible for the analysis
+- State: verification state
+- Severity: assigned severity
+- Confidence: team confidence level
+- Evidence and location: redacted evidence with file and line or test reference
+- Impact: observed or potential consequence
+- Owner: suggested role for addressing the finding
+- Correction criterion: observable result proving correction
 -->
 
-## Infraestrutura
+## Infrastructure
 
-- Cobertura: <!-- revisada | não verificada | fora do escopo -->
-<!-- Topologia observada ou lacuna, evidências, implicação operacional e próxima verificação. Em análise, não use fora do escopo. -->
+- Coverage: <!-- reviewed | unverified | out of scope -->
+<!-- Observed topology or gap, evidence, operational implication, and next verification. In analysis, do not use out of scope. -->
 
-## Decisões e alternativas
+## Decisions and alternatives
 
-<!-- Para cada decisão material, use o formato abaixo. Quando nenhuma decisão material tiver sido tomada, escreva apenas Sem decisão material. -->
+<!-- For each material decision, use the format below. When no material decision was made, write only No material decision. -->
 
-### Decisão · título
+### Decision · title
 
-- Critérios e evidências: <!-- Restrições, critérios de comparação e como a equipe os verificou. -->
-- Escolha: <!-- Opção adotada, como foi escolhida, por que venceu e consequências. -->
-- Alternativa 1: <!-- Opção real, benefício e por que foi descartada. -->
-- Alternativa 2: <!-- Opção real, benefício e por que foi descartada. -->
-- Alternativa 3: <!-- Opção real, benefício e por que foi descartada. -->
-<!-- Se houver menos de três opções reais, remova as linhas excedentes e inclua uma linha - Lacuna de alternativas: com a justificativa. -->
+- Criteria and evidence: <!-- Constraints, comparison criteria, and how the team verified them. -->
+- Choice: <!-- Adopted option, how it was chosen, why it won, and consequences. -->
+- Alternative 1: <!-- Real option, benefit, and why it was rejected. -->
+- Alternative 2: <!-- Real option, benefit, and why it was rejected. -->
+- Alternative 3: <!-- Real option, benefit, and why it was rejected. -->
+<!-- If fewer than three real options exist, remove excess lines and add - Alternative gap: with the justification. -->
 
-## Equipe e modelos
+## Team and models
 
-<!-- Papel, tarefa, nível, modelo efetivo ou não confirmado, fallback e ideia de estágio considerada com a decisão do sênior. -->
+<!-- Role, task, level, effective or unconfirmed model, fallback, and intern idea considered with the senior decision. -->
 
-## Permissões
+## Permissions
 
-<!-- Ação e motivo, tarefa dependente e momento em que a autorização será necessária. Registre explicitamente quando não houver pedido. -->
+<!-- Action and reason, dependent task, and when authorization will be needed. Explicitly record when no request exists. -->
 
-## Próximo Sprint
+## Next Sprint
 
-<!-- Meta, entregas em ordem, responsáveis, dependências e critério de saída. No último, registre o encerramento. -->
+<!-- Goal, ordered deliverables, owners, dependencies, and exit criterion. In the last Sprint, record closure. -->
 
-## Resultado esperado ao final dos Sprints
+## Expected result at the end of the Sprints
 
-<!-- Resultado observável do projeto, como será validado e o que ainda falta. Em diagnóstico, indique quais decisões o relatório habilita. -->
+<!-- Observable project result, how it will be validated, and what remains. In analysis, identify which decisions the report enables. -->
 
-## Nota e ação do gerente
+## Manager score and action
 
-- Nota: <!-- Use uma nota de 0 a 10 seguida de /10. -->
-- Fundamento: <!-- Fundamente a nota em evidências de andamento, qualidade e risco. -->
-- Próxima ação: <!-- Indique como o gerente pretende agir no próximo Sprint. -->
+- Score: <!-- Use a score from 0 to 10 followed by /10. -->
+- Rationale: <!-- Ground the score in progress, quality, and risk evidence. -->
+- Next action: <!-- State how the manager intends to act in the next Sprint. -->

@@ -40,7 +40,7 @@ const { positionals, values } = parseArgs({
 })
 
 if (values.ajuda) {
-  console.log('Uso: node contexto.mjs <raiz> --consulta "termos" [--orcamento 4000] [--max-arquivos 20]')
+  console.log('Usage: node contexto.mjs <root> --consulta "terms" [--orcamento 4000] [--max-arquivos 20]')
   process.exit(0)
 }
 

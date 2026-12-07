@@ -1,13 +1,13 @@
-# Seleção de modelos
+# Model selection
 
-Escolha por tarefa e registre papel, nível, modelo efetivo ou não confirmado e fallback. Defina um orçamento de contexto por chamada; o orçamento é limite operacional, não promessa de economia sem medição.
+Choose by task and record role, level, effective or unconfirmed model, and fallback. Define a context budget per call; a budget is an operational limit, not a promise of savings without measurement.
 
-| Nível | Uso | Exemplos quando disponíveis |
+| Level | Use | Examples when available |
 | --- | --- | --- |
-| Leve | Clientes genéricos, hipóteses de estágio e inventários | Claude Haiku ou equivalente do provedor ativo |
-| Padrão | Scrum, implementação rotineira, documentação, design e QA | Claude Sonnet ou equivalente do provedor ativo |
-| Avançado | Arquitetura complexa, segurança defensiva, Infra crítica ou evidência conflitante | Claude Opus ou equivalente do provedor ativo |
+| Light | Generic customers, intern hypotheses, and inventories | Claude Haiku or the active provider equivalent |
+| Standard | Scrum, routine implementation, documentation, design, and QA | Claude Sonnet or the active provider equivalent |
+| Advanced | Complex architecture, defensive security, critical infrastructure, or conflicting evidence | Claude Opus or the active provider equivalent |
 
-Use a escolha por chamada se o host oferecer. Se houver perfil com modelo fixo, escolha outro perfil adequado ou herde o modelo quando necessário e registre a diferença. No Codex, use a lista disponível no provedor ativo. Com um modelo, preserve os papéis e varie contexto e esforço quando possível. Prefira o contexto selecionado por `contexto.mjs` e devolutivas no esquema curto `status`, `evidencias`, `achados`, `pendencias`, `proxima_acao`.
+Use per-call selection when the host supports it. If a profile has a fixed model, choose another suitable profile or inherit the model when necessary and record the difference. In Codex, use the list available from the active provider. With one model, preserve roles and vary context and effort when possible. Prefer context selected by `contexto.mjs` and short returns using `status`, `evidencias`, `achados`, `pendencias`, and `proxima_acao`.
 
-Rode clientes em instâncias independentes dentro dos limites do host, com perfis, tarefas e dados sintéticos distintos. Agrupe em lotes quando houver mais cenários do que vagas. Se só houver uma sessão, simule os papéis em sequência e declare a limitação. Escale o nível quando o risco ou a baixa qualidade da resposta justificar. Não convoque estagiário por padrão.
+Run customer profiles in independent instances within host limits, with distinct profiles, tasks, and synthetic data. Batch them when scenarios exceed available slots. If only one session exists, simulate roles sequentially and state the limitation. Increase the level when risk or poor response quality justifies it. Do not activate interns by default.

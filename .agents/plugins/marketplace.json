@@ -1,6 +1,6 @@
 {
   "name": "fabrica-produto-local",
-  "interface": { "displayName": "Fábrica de Produto local" },
+  "interface": { "displayName": "Product Development Factory local" },
   "plugins": [
     {
       "name": "fabrica-produto",

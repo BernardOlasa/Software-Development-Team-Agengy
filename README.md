@@ -1,23 +1,25 @@
-# Fábrica de Produto para Codex
+# Product Development Factory for Codex and Claude Code
 
-A Fábrica coordena sete equipes. O gerente atua no chat principal, e 22 perfis incluem o Scrum Master e os demais especialistas. Use `$fabrica-conduzir` para executar uma entrega ou `$analisar-projeto` para diagnosticar um projeto. [Fluxo](plugins/fabrica-produto/skills/fabrica-conduzir/references/fluxo.md) · [Modelo de relatório](plugins/fabrica-produto/skills/fabrica-conduzir/references/relatorio-sprint.md)
+The Factory coordinates seven teams. The manager works in the main chat, while 22 profiles provide the Scrum Master and specialist roles. Use `$fabrica-conduzir` for delivery work or `$analisar-projeto` for a project audit. [Workflow](plugins/fabrica-produto/skills/fabrica-conduzir/references/fluxo.md) · [Sprint report template](plugins/fabrica-produto/skills/fabrica-conduzir/references/relatorio-sprint.md)
 
-## Instalar ou atualizar
+All specifications, skills, references, profiles, templates, hooks, MCP messages, and reports are written in English for universal reuse. The manager must answer each user in the language used by that user, while preserving technical identifiers and evidence.
+
+## Install or update
 
 ### Claude Code
 
-Adicione este repositório como marketplace e instale o plugin:
+Add this repository as a marketplace and install the plugin:
 
 ```text
 /plugin marketplace add BernardOlasa/Software-Development-Team-Agengy
 /plugin install fabrica-produto@fabrica-produto
 ```
 
-O manifesto Claude fica em `.claude-plugin/plugin.json`; as skills são carregadas de `plugins/fabrica-produto/skills`. Para atualizar, use `/plugin` e selecione a atualização ou remova/reinstale o plugin após publicar uma nova versão.
+The Claude manifest is `.claude-plugin/plugin.json`; skills are loaded from `plugins/fabrica-produto/skills`. To update, use `/plugin` and select the update, or remove and reinstall the plugin after a new release.
 
-### Pelo GitHub
+### From GitHub
 
-Clone o repositório uma vez. Para atualizar, entre na pasta, baixe a versão publicada e execute o gerenciador:
+Clone the repository once, then run the installer:
 
 ```powershell
 git clone https://github.com/BernardOlasa/Software-Development-Team-Agengy.git
@@ -26,7 +28,7 @@ Set-Location .\Software-Development-Team-Agengy
 & .\gerenciar.ps1 -Acao Verificar
 ```
 
-Nas atualizações seguintes:
+For later updates:
 
 ```powershell
 git pull --ff-only
@@ -34,9 +36,9 @@ git pull --ff-only
 & .\gerenciar.ps1 -Acao Verificar
 ```
 
-O instalador mantém diário, snapshot e recuperação local. Se uma atualização falhar, use `& .\gerenciar.ps1 -Acao Recuperar` com a mesma cópia do repositório.
+The installer keeps an operation log, snapshot, and local recovery path. If an update fails, use `& .\gerenciar.ps1 -Acao Recuperar` with the same repository copy.
 
-Use PowerShell 7, Node.js 22 ou superior e uma CLI Codex com `codex plugin add`. Extraia o ZIP numa pasta que possa manter e informe a raiz extraída. No exemplo, ela se chama `Fábrica de Produto Codex` e está dentro da pasta atual.
+Use PowerShell 7, Node.js 22 or later, and a Codex CLI with `codex plugin add`. Extract the ZIP into a persistent folder and provide the extracted root. In the example, it is named `Product Development Factory` inside the current folder.
 
 ```powershell
 $catalogo = (Resolve-Path -LiteralPath './Fábrica de Produto Codex').Path
@@ -45,22 +47,22 @@ $gerenciador = Join-Path $catalogo 'gerenciar.ps1'
 & $gerenciador -Acao Verificar
 ```
 
-O gerenciador usa a CLI oficial para registrar este catálogo dedicado e instalar o plugin. Os TOMLs são instalados como perfis pessoais do Codex. Para outro diretório de perfis, passe `-DiretorioAgentes` em todos os comandos. A atualização preserva arquivos personalizados. Se encontrar um conflito, mova voluntariamente a sua cópia para fora da pasta de agentes e mantenha-a para revisão antes de tentar outra vez.
+The manager uses the official CLI to register this dedicated catalog and install the plugin. TOML files are installed as personal Codex profiles. For another profile directory, pass `-DiretorioAgentes` to every command. Updates preserve customized files. If a conflict is found, voluntarily move your copy outside the agents folder and retain it for review before retrying.
 
-Ao atualizar, mantenha o catálogo anterior disponível. Se o pacote da versão instalada não puder ser lido do cache, forneça o catálogo extraído dessa versão com `-CatalogoAnterior`. O gerenciador guarda um diário e um snapshot anterior em `fabrica-installer` dentro da pasta de configuração do Codex. Use `-DiretorioEstado` para outro local e repita o parâmetro em instalação, verificação e recuperação.
+When updating, keep the previous catalog available. If the installed package cannot be read from cache, provide that version's extracted catalog with `-CatalogoAnterior`. The manager stores a log and previous snapshot in `fabrica-installer` under the Codex configuration folder. Use `-DiretorioEstado` for another location and repeat it for install, verify, and recovery.
 
 ## Validar no Codex
 
 ## Reduzir contexto
 
-O pacote inclui ferramentas locais e determinísticas para evitar leituras repetidas:
+The package includes deterministic local tools that avoid repeated reads:
 
 ```powershell
 node plugins/fabrica-produto/scripts/contexto.mjs caminho/do/projeto --consulta "falha de autenticação" --orcamento 4000
 node plugins/fabrica-produto/scripts/resumo.mjs caminho/do/relatorio.md --orcamento 1200
 ```
 
-`contexto.mjs` ranqueia arquivos e devolve trechos dentro de um orçamento; `resumo.mjs` retém headings e campos de evidência, removendo duplicatas. Elas não substituem validação semântica nem enviam dados para a rede.
+`contexto.mjs` ranks files and returns excerpts within a budget; `resumo.mjs` retains headings and evidence fields while removing duplicates. They do not replace semantic validation and do not send data over the network.
 
 `-Acao Verificar` é somente leitura. Retorna JSON com versão esperada e instalada, estado habilitado, Node e diferenças por SHA-256 no cache do plugin e nos perfis. O código de saída 2 indica inconsistência. A verificação de arquivos é independente dos papéis expostos no chat.
 
@@ -69,7 +71,7 @@ node plugins/fabrica-produto/scripts/resumo.mjs caminho/do/relatorio.md --orcame
 3. Se o papel ficar indisponível, confira `-Acao Verificar` e tente num chat novo. Durante o fallback, registre o papel executado, a limitação e o modelo efetivo, quando o host o informar.
 4. Consulte a ferramenta `consultar_criterios` para confirmar o MCP. Revise a confiança do hook em **Configurações → Hooks** antes de testar seu disparo. Node ausente, perfil indisponível e hook pendente são falhas distintas.
 
-## Recuperar a última operação
+## Recover the last operation
 
 Para reverter a última instalação ou desbloquear uma operação interrompida, execute `& $gerenciador -Acao Recuperar` com os mesmos diretórios. A recuperação usa o snapshot anterior com a CLI, restaura os perfis alterados pelo gerenciador e preserva edições posteriores. Para uma primeira instalação que falhou, a recuperação remove a instalação que a operação iniciou e restaura o vínculo anterior, quando havia um.
 

@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs'
 
 const required = [
-  'Meta e status', 'O que foi feito', 'Erros e pendências', 'Infraestrutura',
-  'Decisões e alternativas', 'Equipe e modelos', 'Permissões', 'Próximo Sprint',
-  'Resultado esperado ao final dos Sprints', 'Nota e ação do gerente'
+  'Goal and status', 'Work completed', 'Errors and pending work', 'Infrastructure',
+  'Decisions and alternatives', 'Team and models', 'Permissions', 'Next Sprint',
+  'Expected result at the end of the Sprints', 'Manager score and action'
 ]
 
 const findingFields = [
-  'Área', 'Estado', 'Gravidade', 'Confiança', 'Evidência e localização',
-  'Impacto', 'Responsável', 'Critério de correção'
+  'Area', 'State', 'Severity', 'Confidence', 'Evidence and location',
+  'Impact', 'Owner', 'Correction criterion'
 ]
 
 function visibleMarkdown(markdown) {
@@ -56,67 +56,67 @@ function validateReport(markdown, analysis) {
   const errors = []
   if (analysis) {
     const title = cleaned.split('\n').find(line => line.trim()) ?? ''
-    if (!/^# Relatório de Sprint(?:[ \t]+\S.*)?[ \t]*$/.test(title)) {
-      errors.push('O diagnóstico deve começar com o título # Relatório de Sprint.')
+    if (!/^# Sprint Report(?:[ \t]+\S.*)?[ \t]*$/.test(title)) {
+      errors.push('The analysis must begin with the title # Sprint Report.')
     }
   }
   for (let index = 1; index < parts.length; index += 2) {
     const title = parts[index].trim()
-    if (sections.has(title)) errors.push(`Seção repetida: ${title}`)
+    if (sections.has(title)) errors.push(`Repeated section: ${title}`)
     sections.set(title, parts[index + 1].trim())
   }
   for (const title of required) {
-    if (!sections.get(title)) errors.push(`Preencha a seção: ${title}`)
+    if (!sections.get(title)) errors.push(`Fill in section: ${title}`)
   }
   if (analysis) {
-    validateFindings(sections.get('Erros e pendências') ?? '', errors)
+    validateFindings(sections.get('Errors and pending work') ?? '', errors)
   }
 
-  const coverage = sections.get('Infraestrutura') ?? ''
+  const coverage = sections.get('Infrastructure') ?? ''
   const coverageLines = coverage.split('\n').map(line => line.trim()).filter(Boolean)
-  const coverageStatus = /^- Cobertura: (revisada|não verificada|fora do escopo)$/i.exec(coverageLines[0] ?? '')
+  const coverageStatus = /^- Coverage: (reviewed|unverified|out of scope)$/i.exec(coverageLines[0] ?? '')
   if (!coverageStatus || coverageLines.length < 2) {
-    errors.push('Infraestrutura exige cobertura e uma explicação com evidência ou lacuna.')
+    errors.push('Infrastructure requires coverage and an explanation with evidence or a gap.')
   } else if (analysis && coverageStatus[1].toLowerCase() === 'fora do escopo') {
-    errors.push('Infraestrutura deve ser revisada ou marcada como não verificada no diagnóstico.')
+    errors.push('Infrastructure must be reviewed or marked unverified in an analysis.')
   }
 
-  const decisions = sections.get('Decisões e alternativas') ?? ''
-  if (!/^Sem decisão material\.?$/i.test(decisions)) {
-    const entries = decisions.split(/^### Decisão · (.+)$/gm)
+  const decisions = sections.get('Decisions and alternatives') ?? ''
+  if (!/^No material decision\.?$/i.test(decisions)) {
+    const entries = decisions.split(/^### Decision · (.+)$/gm)
     if (entries.length < 3 || entries[0].trim()) {
-      errors.push('Use um bloco por decisão ou registre Sem decisão material.')
+      errors.push('Use one block per decision or record No material decision.')
     }
     for (let index = 1; index < entries.length; index += 2) {
       const title = entries[index].trim()
       const body = entries[index + 1]
-      const alternatives = [...body.matchAll(/^- Alternativa ([1-3]):[^\S\n]+(\S.*)$/gm)]
+      const alternatives = [...body.matchAll(/^- Alternative ([1-3]):[^\S\n]+(\S.*)$/gm)]
         .map(match => Number(match[1]))
-      const hasLacuna = /^- Lacuna de alternativas:[^\S\n]+\S/m.test(body)
-      if (!field(body, 'Critérios e evidências') || !field(body, 'Escolha')) {
-        errors.push(`Decisão "${title}" exige critérios e escolha.`)
+      const hasLacuna = /^- Alternative gap:[^\S\n]+\S/m.test(body)
+      if (!field(body, 'Criteria and evidence') || !field(body, 'Choice')) {
+        errors.push(`Decision "${title}" requires criteria and a choice.`)
       }
       if (alternatives.some((number, position) => number !== position + 1) ||
           (alternatives.length < 3 && !hasLacuna)) {
-        errors.push(`Decisão "${title}" exige três alternativas em ordem ou justificativa da lacuna.`)
+        errors.push(`Decision "${title}" requires three ordered alternatives or a documented gap.`)
       }
     }
   }
 
-  const note = sections.get('Nota e ação do gerente') ?? ''
-  if (!/^- Nota: (?:10|[0-9])\/10\s*$/m.test(note) ||
-      !field(note, 'Fundamento') || !field(note, 'Próxima ação')) {
-    errors.push('O gerente deve informar nota de 0 a 10, fundamento e próxima ação.')
+  const note = sections.get('Manager score and action') ?? ''
+  if (!/^- Score: (?:10|[0-9])\/10\s*$/m.test(note) ||
+      !field(note, 'Rationale') || !field(note, 'Next action')) {
+    errors.push('The manager must provide a score from 0 to 10, rationale, and next action.')
   }
   return errors
 }
 
 function validateFindings(markdown, errors) {
-  if (/^Sem achados\.?$/i.test(markdown)) return
+  if (/^No findings\.?$/i.test(markdown)) return
 
-  const records = markdown.split(/^### Achado · (.+)$/gm)
+  const records = markdown.split(/^### Finding · (.+)$/gm)
   if (records.length < 3 || records[0].trim()) {
-    errors.push('Use blocos ### Achado · ID ou registre Sem achados.')
+    errors.push('Use ### Finding · ID blocks or record No findings.')
     return
   }
 
@@ -124,9 +124,9 @@ function validateFindings(markdown, errors) {
   for (let index = 1; index < records.length; index += 2) {
     const id = records[index].trim()
     if (!/^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+$/.test(id)) {
-      errors.push(`ID de achado inválido: ${id}. Use um ID como FAB-01.`)
+      errors.push(`Invalid finding ID: ${id}. Use an ID such as FAB-01.`)
     } else if (seen.has(id)) {
-      errors.push(`ID de achado repetido: ${id}.`)
+      errors.push(`Duplicate finding ID: ${id}.`)
     }
     seen.add(id)
 
@@ -135,7 +135,7 @@ function validateFindings(markdown, errors) {
       const prefix = `- ${label}:`
       const values = lines.filter(line => line.startsWith(prefix))
       if (values.length !== 1 || !hasFindingValue(values[0].slice(prefix.length))) {
-        errors.push(`Achado "${id}" exige um valor para ${label}.`)
+        errors.push(`Finding "${id}" requires a value for ${label}.`)
       }
     }
   }
@@ -155,11 +155,11 @@ function field(body, label) {
 const [path, mode, ...extra] = process.argv.slice(2)
 try {
   if (!path || (mode && mode !== '--analise') || extra.length) {
-    throw new Error('Uso: node verificar-relatorio.mjs <relatório.md> [--analise]')
+    throw new Error('Usage: node verificar-relatorio.mjs <report.md> [--analise]')
   }
   const errors = validateReport(readFileSync(path, 'utf8'), mode === '--analise')
   if (errors.length) throw new Error(errors.join('\n'))
-  process.stdout.write('Relatório aprovado na verificação de formato.\n')
+  process.stdout.write('Report passed format validation.\n')
 } catch (error) {
   process.stderr.write(`${error.message}\n`)
   process.exitCode = 1
