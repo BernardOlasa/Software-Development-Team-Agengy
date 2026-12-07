@@ -4,6 +4,14 @@ The Factory coordinates seven delivery teams and two on-demand support teams. Th
 
 All specifications, skills, references, profiles, templates, hooks, MCP messages, and reports are written in English for universal reuse. The manager must answer each user in the language used by that user, while preserving technical identifiers and evidence.
 
+## Project skills
+
+- `$start-new-project`: rigorous discovery, alternatives, priorities, database, infrastructure, budget, and point-by-point GDD approval before implementation.
+- `$update-this-project`: evidence-based impact analysis, GDD revision, point-by-point approval, implementation, and regression validation.
+- `$fix-this-bug`: reproduction, diagnosis, smallest safe correction, regression test, and residual-risk report.
+- `$lead-delivery` / `$fabrica-conduzir`: delivery coordination and Sprint execution.
+- `$analyze-project` / `$analisar-projeto`: project audit with verifiable findings.
+
 ## Install or update
 
 ### Claude Code
