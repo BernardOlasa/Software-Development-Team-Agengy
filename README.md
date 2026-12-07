@@ -25,6 +25,17 @@ Add this repository as a marketplace and install the plugin:
 
 The Claude manifest is `.claude-plugin/plugin.json`; skills are loaded from `plugins/fabrica-produto/skills`. The specialists are Claude agents in `plugins/fabrica-produto/agents`, generated from the Codex TOML profiles: after adding or changing a profile, run `node gerar-agentes-claude.mjs` (it also updates the hook matcher) and check with `node gerar-agentes-claude.mjs --verificar`. To update, use `/plugin` and select the update, or remove and reinstall the plugin after a new release.
 
+## Install with Google Antigravity
+
+Install the public GitHub repository with the Antigravity CLI:
+
+```powershell
+agy plugin install https://github.com/BernardOlasa/Software-Development-Team-Agengy
+agy plugin list
+```
+
+The Antigravity manifest is `.antigravity-plugin/plugin.json`. It exposes the skills under `plugins/fabrica-produto/skills`. After installation, start a new conversation or reload skills, then use `/start-new-project`, `/update-this-project`, or `/fix-this-bug`.
+
 ### From GitHub
 
 Clone the repository once, then run the installer:
