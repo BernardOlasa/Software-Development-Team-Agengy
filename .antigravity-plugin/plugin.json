@@ -2,9 +2,9 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "software-development-team-agengy",
   "displayName": "Software-Development-Team-Agengy",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Universal software delivery teams, project lifecycle skills, legal and economics support, bounded context tools, and verifiable design approvals.",
-  "skills": "./plugins/fabrica-produto/skills",
+  "skills": "./plugins/product-factory/skills",
   "author": {
     "name": "BernardOlasa",
     "url": "https://github.com/BernardOlasa"

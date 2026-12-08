@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "criterios": {
+    "criteria": {
       "command": "node",
-      "args": ["./plugins/fabrica-produto/scripts/criterios-mcp.mjs"],
+      "args": ["./plugins/product-factory/scripts/criteria-mcp.mjs"],
       "cwd": "."
     }
   }

@@ -1,6 +1,6 @@
 # Software-Development-Team-Agengy
 
-The Factory coordinates seven delivery teams and two on-demand support teams. The manager works in the main chat, while 24 profiles provide the Scrum Master, specialist, Legal, and Economics roles. Use `$fabrica-conduzir` for delivery work or `$analisar-projeto` for a project audit. [Workflow](plugins/fabrica-produto/skills/fabrica-conduzir/references/fluxo.md) · [Sprint report template](plugins/fabrica-produto/skills/fabrica-conduzir/references/relatorio-sprint.md)
+Product Factory coordinates seven delivery teams and two on-demand support teams. The manager works in the main chat, while 24 profiles provide the Scrum Master, specialist, Legal, and Economics roles. Use `$lead-delivery` for delivery work or `$analyze-project` for a project audit. [Workflow](plugins/product-factory/skills/lead-delivery/references/workflow.md) · [Sprint report template](plugins/product-factory/skills/lead-delivery/references/sprint-report.md)
 
 All specifications, skills, references, profiles, templates, hooks, MCP messages, and reports are written in English for universal reuse. The manager must answer each user in the language used by that user, while preserving technical identifiers and evidence.
 
@@ -9,8 +9,8 @@ All specifications, skills, references, profiles, templates, hooks, MCP messages
 - `$start-new-project`: rigorous discovery, alternatives, priorities, database, infrastructure, budget, and point-by-point GDD approval before implementation.
 - `$update-this-project`: evidence-based impact analysis, GDD revision, point-by-point approval, implementation, and regression validation.
 - `$fix-this-bug`: reproduction, diagnosis, smallest safe correction, regression test, and residual-risk report.
-- `$lead-delivery` / `$fabrica-conduzir`: delivery coordination and Sprint execution.
-- `$analyze-project` / `$analisar-projeto`: project audit with verifiable findings.
+- `$lead-delivery`: delivery coordination and Sprint execution.
+- `$analyze-project`: project audit with verifiable findings.
 
 ## Install or update
 
@@ -20,78 +20,78 @@ Add this repository as a marketplace and install the plugin:
 
 ```text
 /plugin marketplace add BernardOlasa/Software-Development-Team-Agengy
-/plugin install fabrica-produto@fabrica-produto
+/plugin install product-factory@Software-Development-Team-Agengy
 ```
 
-The Claude manifest is `.claude-plugin/plugin.json`; skills are loaded from `plugins/fabrica-produto/skills`. The specialists are Claude agents in `plugins/fabrica-produto/agents`, generated from the Codex TOML profiles: after adding or changing a profile, run `node gerar-agentes-claude.mjs` (it also updates the hook matcher) and check with `node gerar-agentes-claude.mjs --verificar`. To update, use `/plugin` and select the update, or remove and reinstall the plugin after a new release.
+The Claude manifest is `.claude-plugin/plugin.json`; skills are loaded from `plugins/product-factory/skills`. The specialists are Claude agents named `product-factory:factory_<role>` in `plugins/product-factory/agents`, generated from the Codex TOML profiles: after adding or changing a profile, run `node generate-claude-agents.mjs` (it also updates the hook matcher) and check with `node generate-claude-agents.mjs --check`. To update, use `/plugin` and select the update, or remove and reinstall the plugin after a new release.
 
-## Install with Google Antigravity
+### Google Antigravity
 
-Install the public GitHub repository with the Antigravity CLI:
+Install the GitHub repository with the Antigravity CLI:
 
 ```powershell
 agy plugin install https://github.com/BernardOlasa/Software-Development-Team-Agengy
 agy plugin list
 ```
 
-The Antigravity manifest is `.antigravity-plugin/plugin.json`. It exposes the skills under `plugins/fabrica-produto/skills`. After installation, start a new conversation or reload skills, then use `/start-new-project`, `/update-this-project`, or `/fix-this-bug`.
+The Antigravity manifest is `.antigravity-plugin/plugin.json`. It exposes the skills under `plugins/product-factory/skills`. After installation, start a new conversation or reload skills, then use `/start-new-project`, `/update-this-project`, or `/fix-this-bug`.
 
-### From GitHub
+### Codex
 
 Clone the repository once, then run the installer:
 
 ```powershell
 git clone https://github.com/BernardOlasa/Software-Development-Team-Agengy.git
 Set-Location .\Software-Development-Team-Agengy
-& .\gerenciar.ps1 -Acao Instalar
-& .\gerenciar.ps1 -Acao Verificar
+& .\manage.ps1 -Action Install
+& .\manage.ps1 -Action Verify
 ```
 
 For later updates:
 
 ```powershell
 git pull --ff-only
-& .\gerenciar.ps1 -Acao Instalar
-& .\gerenciar.ps1 -Acao Verificar
+& .\manage.ps1 -Action Install
+& .\manage.ps1 -Action Verify
 ```
 
-The installer keeps an operation log, snapshot, and local recovery path. If an update fails, use `& .\gerenciar.ps1 -Acao Recuperar` with the same repository copy.
+The installer keeps an operation log, snapshot, and local recovery path. If an update fails, use `& .\manage.ps1 -Action Recover` with the same repository copy.
 
-Use PowerShell 7, Node.js 22 or later, and a Codex CLI with `codex plugin add`. Extract the ZIP into a persistent folder and provide the extracted root. In the example, it is named `Product Development Factory` inside the current folder.
+Use PowerShell 7, Node.js 22 or later, and a Codex CLI with `codex plugin add`. To install from a ZIP, extract it into a persistent folder and run the installer from the extracted root. In the example, it is named `Product Factory` inside the current folder.
 
 ```powershell
-$catalogo = (Resolve-Path -LiteralPath './Fábrica de Produto Codex').Path
-$gerenciador = Join-Path $catalogo 'gerenciar.ps1'
-& $gerenciador -Acao Instalar
-& $gerenciador -Acao Verificar
+$catalog = (Resolve-Path -LiteralPath './Product Factory').Path
+$installer = Join-Path $catalog 'manage.ps1'
+& $installer -Action Install
+& $installer -Action Verify
 ```
 
-The manager uses the official CLI to register this dedicated catalog and install the plugin. TOML files are installed as personal Codex profiles. For another profile directory, pass `-DiretorioAgentes` to every command. Updates preserve customized files. If a conflict is found, voluntarily move your copy outside the agents folder and retain it for review before retrying.
+The installer uses the official CLI to register this dedicated catalog and install the plugin. TOML files are installed as personal Codex profiles. For another profile directory, pass `-AgentsDirectory` to every command. Updates preserve customized files. If a conflict is found, move your copy outside the agents folder and keep it for review before retrying.
 
-When updating, keep the previous catalog available. If the installed package cannot be read from cache, provide that version's extracted catalog with `-CatalogoAnterior`. The manager stores a log and previous snapshot in `fabrica-installer` under the Codex configuration folder. Use `-DiretorioEstado` for another location and repeat it for install, verify, and recovery.
+When updating, keep the previous catalog available. If the installed package cannot be read from cache, provide that version's extracted catalog with `-PreviousCatalog`. The installer stores a log and previous snapshot in `product-factory-installer` under the Codex configuration folder. Use `-StateDirectory` for another location and repeat it for install, verify, and recovery.
 
-## Validar no Codex
-
-## Reduzir contexto
+## Reduce context
 
 The package includes deterministic local tools that avoid repeated reads:
 
 ```powershell
-node plugins/fabrica-produto/scripts/contexto.mjs caminho/do/projeto --consulta "falha de autenticação" --orcamento 4000
-node plugins/fabrica-produto/scripts/resumo.mjs caminho/do/relatorio.md --orcamento 1200
+node plugins/product-factory/scripts/context.mjs path/to/project --query "authentication failure" --budget 4000
+node plugins/product-factory/scripts/summary.mjs path/to/report.md --budget 1200
 ```
 
-`contexto.mjs` ranks files and returns excerpts within a budget; `resumo.mjs` retains headings and evidence fields while removing duplicates. They do not replace semantic validation and do not send data over the network.
+`context.mjs` ranks files and returns excerpts within a budget; `summary.mjs` retains headings and evidence fields while removing duplicates. They do not replace semantic validation and do not send data over the network.
 
-`-Acao Verificar` é somente leitura. Retorna JSON com versão esperada e instalada, estado habilitado, Node e diferenças por SHA-256 no cache do plugin e nos perfis. O código de saída 2 indica inconsistência. A verificação de arquivos é independente dos papéis expostos no chat.
+## Validate in Codex
 
-1. Abra um **novo chat** em um projeto de teste e confirme que as duas skills aparecem. Se necessário, reinicie o aplicativo Codex para atualizar recursos carregados.
-2. Peça `Use $analisar-projeto neste projeto. Faça uma inspeção em leitura e delegue uma verificação a fabrica_quality_intern. Informe se o perfil nativo foi acionado.`
-3. Se o papel ficar indisponível, confira `-Acao Verificar` e tente num chat novo. Durante o fallback, registre o papel executado, a limitação e o modelo efetivo, quando o host o informar.
-4. Consulte a ferramenta `consultar_criterios` para confirmar o MCP. Revise a confiança do hook em **Configurações → Hooks** antes de testar seu disparo. Node ausente, perfil indisponível e hook pendente são falhas distintas.
+`-Action Verify` is read-only. It returns JSON with the expected and installed versions, enabled state, Node, and SHA-256 differences in the plugin cache and profiles. Exit code 2 indicates an inconsistency. The file check is independent of the roles exposed in the chat.
+
+1. Open a **new chat** in a test project and confirm that the skills appear. If needed, restart the Codex app to reload resources.
+2. Ask `Use $analyze-project in this project. Do a read-only inspection and delegate one check to factory_quality_intern. Report whether the native profile was used.`
+3. If the role is unavailable, check `-Action Verify` and try a new chat. During the fallback, record the role executed, the limitation, and the effective model when the host reports it.
+4. Call the `get_criteria` tool to confirm the MCP server. Review hook trust in **Settings → Hooks** before testing it. Missing Node, an unavailable profile, and a pending hook are separate failures.
 
 ## Recover the last operation
 
-Para reverter a última instalação ou desbloquear uma operação interrompida, execute `& $gerenciador -Acao Recuperar` com os mesmos diretórios. A recuperação usa o snapshot anterior com a CLI, restaura os perfis alterados pelo gerenciador e preserva edições posteriores. Para uma primeira instalação que falhou, a recuperação remove a instalação que a operação iniciou e restaura o vínculo anterior, quando havia um.
+To revert the last installation or unblock an interrupted operation, run `& .\manage.ps1 -Action Recover` with the same directories. Recovery uses the previous snapshot through the CLI, restores the profiles changed by the installer, and preserves later edits. For a first installation that failed, recovery removes the installation the operation started and restores the previous catalog link, if there was one.
 
-Se um perfil foi editado depois da atualização, a recuperação para antes de substituí-lo. Guarde a edição fora da pasta de agentes e repita o comando. Se a CLI reportar um cache em uso, feche o aplicativo e as sessões que o estiverem usando antes de repetir. Conserve o diretório do snapshot enquanto ele estiver vinculado no Codex. Abra um novo chat depois da recuperação e valide as skills, o MCP e um perfil nativo.
+If a profile was edited after the update, recovery stops before replacing it. Keep the edit outside the agents folder and repeat the command. If the CLI reports a cache in use, close the app and the sessions using it before retrying. Keep the snapshot directory while it is linked in Codex. Open a new chat after recovery and validate the skills, the MCP server, and a native profile.

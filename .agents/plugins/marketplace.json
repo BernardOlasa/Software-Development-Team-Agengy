@@ -3,8 +3,8 @@
   "interface": { "displayName": "Software-Development-Team-Agengy" },
   "plugins": [
     {
-      "name": "fabrica-produto",
-      "source": { "source": "local", "path": "./plugins/fabrica-produto" },
+      "name": "product-factory",
+      "source": { "source": "local", "path": "./plugins/product-factory" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

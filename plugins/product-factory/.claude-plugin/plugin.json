@@ -1,0 +1,10 @@
+{
+  "name": "product-factory",
+  "version": "0.7.0",
+  "description": "Coordinates software delivery with multidisciplinary analysis, Sprints, and bounded local context.",
+  "author": {
+    "name": "BernardOlasa"
+  },
+  "homepage": "https://github.com/BernardOlasa/Software-Development-Team-Agengy",
+  "repository": "https://github.com/BernardOlasa/Software-Development-Team-Agengy"
+}
