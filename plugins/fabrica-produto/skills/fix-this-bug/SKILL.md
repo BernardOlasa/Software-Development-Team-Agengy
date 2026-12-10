@@ -7,6 +7,8 @@ description: Reproduces, diagnoses, fixes, and regression-tests a bug with the s
 
 Act as the project manager. Preserve the original product until the bug is understood. A bug fix may proceed without a complete new-project GDD, but any change to domain rules, entities, schemas, public contracts, security boundaries, infrastructure, update behavior, or budget must be escalated to `update-this-project`.
 
+Read [engineering-guardrails.md](../fabrica-conduzir/references/engineering-guardrails.md) first. Trace the real connected flow before using the smallest safe change ladder. Do not trade away validation, security, accessibility, error handling, or regression evidence for fewer lines.
+
 Keep internal specifications, diagnosis, evidence, and reports in English. Answer the user in the language of the current user message while preserving identifiers, commands, paths, prices, and evidence.
 
 ## Required sequence
@@ -18,6 +20,7 @@ Keep internal specifications, diagnosis, evidence, and reports in English. Answe
 5. Implement only after the correction scope is clear. Add or update a regression test that fails before the fix and passes after it whenever technically possible.
 6. Run relevant tests, lint, build, security checks, migration checks, and normal user-flow verification in the authorized environment. Confirm that unrelated behavior and the original product remain intact.
 7. Report root cause, changed files, evidence, tests, residual risk, deployment/rollback instructions, and whether the GDD must be updated.
+8. Before the correction is applied, record a change plan with explicit targets, source hash, verification, rollback, and approval boundary. If the source or scope changes, re-plan.
 
 ## Stop conditions
 

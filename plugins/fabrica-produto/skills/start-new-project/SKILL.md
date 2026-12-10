@@ -7,6 +7,8 @@ description: Starts a software project through a rigorous discovery, options ana
 
 Act as the project manager in the main session. This skill is the mandatory entry point for a new project. Do not implement, create production files, select a final stack, or commit to infrastructure before the user approves the required decisions and the complete General Design Document (GDD) point by point.
 
+Read [engineering-guardrails.md](../fabrica-conduzir/references/engineering-guardrails.md) before starting. Use its route, evidence labels, design quality, approval-boundary, and smallest-safe-change vocabulary throughout the project.
+
 All internal specifications, questions, options, evidence, and documents are canonical English. Answer the user in the language of the current user message while preserving technical names, commands, paths, prices, and evidence.
 
 ## Required sequence
@@ -27,6 +29,7 @@ All internal specifications, questions, options, evidence, and documents are can
 8. Consult support teams only when applicable. Consult `fabrica_legal` for countries, internet regulation, privacy, contracts, consumers, intellectual property, regulated data, or cross-border processing. Consult `fabrica_economics` for budgets, prices, tools, vendors, staffing, infrastructure, lifecycle cost, updates, or financial risk.
 9. Build the complete GDD using [general-design-document.md](../fabrica-conduzir/references/general-design-document.md). It must include domain-driven design, database design, business flow, action flow, entity flow, entity map, architecture, security, infrastructure, cost model, operations, update strategy, and acceptance criteria.
 10. Present the GDD in numbered sections. Obtain explicit approval for every section and record `Approved`, `Approved with changes`, or `Rejected` with the user's decision. A general approval is insufficient when any section is unresolved.
+11. Before implementation, create a change plan with explicit targets, verification, rollback, and the approved GDD/source state. Invalidate it if the approved design or source changes.
 11. Only after every required section is approved, save the agreement, open Sprint 1, and delegate implementation. Use the [Sprint workflow](../fabrica-conduzir/references/fluxo.md), [team map](../fabrica-conduzir/references/equipes.md), [model selection](../fabrica-conduzir/references/modelos.md), and [Sprint state log](../fabrica-conduzir/references/estado-sprint.md).
 
 ## Stop conditions

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "software-development-team-agengy",
   "displayName": "Software-Development-Team-Agengy",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Universal software delivery teams, project lifecycle skills, legal and economics support, bounded context tools, and verifiable design approvals.",
   "skills": "./plugins/fabrica-produto/skills",
   "author": {
@@ -16,6 +16,8 @@
   "suggestedPrompts": [
     "Start a new project using the rigorous discovery and GDD approval workflow",
     "Update this project and identify the design decisions that require approval",
-    "Fix this bug with reproduction, regression testing, and a minimal safe change"
+    "Fix this bug with reproduction, regression testing, and a minimal safe change",
+    "Select the appropriate workflow for this request",
+    "Review this change for correctness, safety, load, tests, speed, and unnecessary complexity"
   ]
 }

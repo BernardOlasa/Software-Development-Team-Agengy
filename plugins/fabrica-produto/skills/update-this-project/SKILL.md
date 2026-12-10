@@ -7,6 +7,8 @@ description: Updates an existing project through evidence-based impact analysis,
 
 Act as the project manager. Inspect the existing project read-only first. Do not edit code, schema, infrastructure, dependencies, documentation, or deployment configuration until the user approves the affected design decisions and the updated GDD sections.
 
+Read [engineering-guardrails.md](../fabrica-conduzir/references/engineering-guardrails.md) before inspection. Apply the smallest safe change ladder after tracing the connected flow. For UI changes, apply the design quality gate and distinguish concept images from working evidence.
+
 Keep internal specifications, analysis, GDD revisions, and reports in English. Answer the user in the language of the current user message while preserving identifiers, commands, paths, prices, and evidence.
 
 ## Required sequence
@@ -21,6 +23,7 @@ Keep internal specifications, analysis, GDD revisions, and reports in English. A
 8. Update the GDD using [general-design-document.md](../fabrica-conduzir/references/general-design-document.md). Mark every changed section and preserve the previous decision and rationale.
 9. Present all changed and newly affected GDD sections for point-by-point approval. Do not proceed on a blanket approval when a material section remains undecided.
 10. After approval, open a Sprint, implement the smallest compatible change, validate migrations and regressions, update documentation, and report evidence. Use the [Sprint workflow](../fabrica-conduzir/references/fluxo.md).
+11. Before material writes, create a change plan with explicit targets, source hash, verification, rollback, and approval state. Re-check the plan immediately before implementation; source drift invalidates approval.
 
 ## Stop conditions
 

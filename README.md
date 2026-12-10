@@ -11,6 +11,10 @@ All specifications, skills, references, profiles, templates, hooks, MCP messages
 - `$fix-this-bug`: reproduction, diagnosis, smallest safe correction, regression test, and residual-risk report.
 - `$lead-delivery` / `$fabrica-conduzir`: delivery coordination and Sprint execution.
 - `$analyze-project` / `$analisar-projeto`: project audit with verifiable findings.
+- `$select-workflow`: routes a request to the smallest appropriate workflow.
+- `$review-change`: reviews connected code flow for correctness, safety, load, tests, speed, and unnecessary complexity.
+
+The shared engineering guardrails combine bounded context selection, design-quality checks, smallest-safe-change reasoning, approval-bound change plans, explicit rollback, and evidence-based review. See [the investigation and adaptation report](docs/plugin-investigation-2026-12-10.md).
 
 ## Install or update
 
