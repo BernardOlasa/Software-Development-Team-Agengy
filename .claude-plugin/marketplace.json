@@ -9,10 +9,10 @@
   },
   "plugins": [
     {
-      "name": "fabrica-produto",
+      "name": "product-factory",
       "description": "Coordinates software delivery with analysis skills, Sprints, bounded context, and summaries.",
       "version": "0.7.0",
-      "source": "./plugins/fabrica-produto",
+      "source": "./plugins/product-factory",
       "category": "development",
       "homepage": "https://github.com/BernardOlasa/Software-Development-Team-Agengy"
     }
