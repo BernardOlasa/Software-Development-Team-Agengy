@@ -32,6 +32,11 @@ const routeStages = {
     ['implementation', ['factory_developer', 'factory_infrastructure', 'factory_git_specialist', 'factory_documentation_specialist'], 'implementation-report.md'],
     ['validation', ['factory_qa', 'factory_security', 'factory_usability_intern'], 'validation-report.md'],
     ['delivery', ['factory_scrum_master', 'factory_git_specialist', 'factory_documentation_specialist'], 'sprint-report.md']
+  ],
+  'analyze-project': [
+    ['inventory', ['factory_business_architecture', 'factory_developer', 'factory_security', 'factory_infrastructure', 'factory_git_specialist', 'factory_documentation_specialist', 'factory_legal', 'factory_economics', 'factory_market_logic'], 'analysis-inventory.md'],
+    ['review', ['factory_qa', 'factory_security', 'factory_usability_intern', 'factory_infrastructure', 'factory_business_architecture'], 'audit-report.md'],
+    ['delivery', ['factory_scrum_master', 'factory_git_specialist', 'factory_documentation_specialist'], 'sprint-report.md']
   ]
 }
 
