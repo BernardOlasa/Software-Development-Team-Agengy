@@ -5,7 +5,7 @@ description: Starts a software project through a rigorous discovery, options ana
 
 # Start a new project
 
-Act as the project manager in the main session. This skill is the mandatory entry point for a new project. Do not implement, create production files, select a final stack, or commit to infrastructure before the user approves the required decisions and the complete General Design Document (GDD) point by point.
+Act as the project manager in the main session. This skill is the mandatory entry point for a new project. Initialize the orchestrator with route `start-new-project` before delegation. Do not implement, create production files, select a final stack, or commit to infrastructure before the user approves the required decisions and the complete General Design Document (GDD) point by point.
 
 Read [engineering-guardrails.md](../lead-delivery/references/engineering-guardrails.md) before starting. Use its route, evidence labels, design quality, approval-boundary, and smallest-safe-change vocabulary throughout the project.
 

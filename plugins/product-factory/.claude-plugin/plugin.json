@@ -1,6 +1,6 @@
 {
   "name": "product-factory",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Coordinates software delivery with multidisciplinary analysis, Sprints, and bounded local context.",
   "author": {
     "name": "BernardOlasa"

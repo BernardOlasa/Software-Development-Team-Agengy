@@ -14,6 +14,8 @@ All specifications, skills, references, profiles, templates, hooks, MCP messages
 - `$select-workflow`: routes a request to the smallest appropriate workflow.
 - `$review-change`: reviews connected code flow for correctness, safety, load, tests, speed, and unnecessary complexity.
 
+Material delivery now uses an executable orchestration state machine. Run `node plugins/product-factory/scripts/orchestrator.mjs --help` and use its `init`, `dispatch`, `complete`, `approve`, and `advance` commands; a stage cannot advance without its artifacts and explicit user approval.
+
 The shared engineering guardrails combine bounded context selection, design-quality checks, smallest-safe-change reasoning, approval-bound change plans, explicit rollback, and evidence-based review. See [the investigation and adaptation report](docs/plugin-investigation-2026-12-10.md).
 
 ## Install or update

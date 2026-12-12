@@ -54,6 +54,10 @@ Review the changed code and its callers, tests, README, configuration, and real 
 
 Completion requires a reproducible verification result, not merely a successful edit. State what was not checked and why.
 
-## 6. Design quality gate
+## 6. Orchestration enforcement
+
+The manager must create `.product-factory/orchestration.json` with `scripts/orchestrator.mjs` before delegation. A specialist is authorized only by a `dispatch` in the active stage. The dispatch names the role, task, and expected artifact. A specialist without an authorized dispatch must return `blocked`; it must not select a different task. A stage cannot advance until every dispatch is completed, the required artifact exists, and the user explicitly approves the stage. The orchestrator is a workflow guard, not an operating-system sandbox; the host still controls which tools and agent types are available.
+
+## 7. Design quality gate
 
 For a UI or visual change, the report must include the preserved design signals, the new visual direction, the primary user action, responsive behavior, focus-visible behavior, reduced-motion behavior, empty/loading/error states, and the material used. Run the available UI checks or capture the real screen. A generated concept image is not evidence that the implementation works.
