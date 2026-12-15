@@ -10,7 +10,7 @@ Classify the request before reading deeply:
 - Existing product change: `update-this-project`.
 - Reproducible defect with a bounded correction: `fix-this-bug`.
 - Review, audit, or over-engineering concern: `review-change` or `analyze-project`.
-- Approved implementation: `lead-delivery` / `fabrica-conduzir`.
+- Approved implementation: `lead-delivery`.
 
 If more than one route applies, choose the smallest entry route and record the next route as a dependency. Do not silently turn a bug fix into a redesign.
 

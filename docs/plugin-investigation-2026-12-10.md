@@ -32,7 +32,7 @@ Adapted here: the generic change-plan contract and `scripts/change-plan.mjs`, ap
 
 ## Resulting architecture
 
-The Factory remains the manager-led product workflow. `start-new-project`, `update-this-project`, `fix-this-bug`, and `fabrica-conduzir` now share one guardrail vocabulary. `select-workflow` chooses the smallest entry point; `review-change` is the independent quality lane; change plans provide the boundary before material writes; Sprint reports remain the evidence record.
+The Factory remains the manager-led product workflow. `start-new-project`, `update-this-project`, `fix-this-bug`, and `lead-delivery` now share one guardrail vocabulary. `select-workflow` chooses the smallest entry point; `review-change` is the independent quality lane; change plans provide the boundary before material writes; Sprint reports remain the evidence record.
 
 ## Verification plan
 

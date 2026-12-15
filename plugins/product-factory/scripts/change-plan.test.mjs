@@ -13,14 +13,14 @@ function run(args) {
 }
 
 test('change plan detects unchanged and changed targeted source', () => {
-  const root = mkdtempSync(join(tmpdir(), 'fabrica-plan-'))
+  const root = mkdtempSync(join(tmpdir(), 'product-factory-plan-'))
   const target = join(root, 'file.txt')
   const planPath = join(root, 'plan.json')
   writeFileSync(target, 'before\n')
 
   const created = run(['create', root, '--target', 'file.txt', '--purpose', 'test', '--verify', 'test', '--output', planPath])
   assert.equal(created.status, 0)
-  assert.match(readFileSync(planPath, 'utf8'), /fabrica-change-plan\/v1/)
+  assert.match(readFileSync(planPath, 'utf8'), /product-factory-change-plan\/v1/)
   assert.equal(run(['verify', planPath]).status, 0)
 
   writeFileSync(target, 'after\n')

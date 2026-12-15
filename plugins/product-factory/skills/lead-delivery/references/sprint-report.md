@@ -12,9 +12,9 @@
 
 <!-- For delivery, report severity, evidence, impact, owner, and correction criterion.
 For analysis (--analysis), begin the report with this page title as the first content line. A Sprint identifier may be added.
-If there are no findings, write only No findings. Otherwise, use one block below per finding, with a unique ID such as FAB-01 and a value for every field. Keep headings and labels outside code blocks. Remove this comment from the delivered report.
+If there are no findings, write only No findings. Otherwise, use one block below per finding, with a unique ID such as PF-01 and a value for every field. Keep headings and labels outside code blocks. Remove this comment from the delivered report.
 
-### Finding · FAB-01
+### Finding · PF-01
 
 - Area: area responsible for the analysis
 - State: verification state

@@ -44,14 +44,14 @@ if (values.command === 'create') {
     const root = resolve(values.root)
     if (!existsSync(root)) throw new Error(`Project root does not exist: ${root}`)
     const plan = {
-      schema: 'fabrica-change-plan/v1', id: `FAB-${randomUUID()}`,
+      schema: 'product-factory-change-plan/v1', id: `PF-${randomUUID()}`,
       status: 'draft', createdAt: new Date().toISOString(), root,
       purpose: values.purpose, targets: values.target,
       source: sourceHash(root, values.target),
       verification: values.verify, rollback: values.rollback ?? 'Describe the safe rollback or state that none exists.',
       approval: { required: true, state: 'pending', sourceHash: null }
     }
-    const output = resolve(values.output ?? join(root, '.fabrica', 'plans', `${plan.id}.json`))
+    const output = resolve(values.output ?? join(root, '.product-factory', 'plans', `${plan.id}.json`))
     mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, JSON.stringify(plan, null, 2) + '\n')
     console.log(JSON.stringify({ ...plan, output }, null, 2))
   }

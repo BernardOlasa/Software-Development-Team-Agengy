@@ -124,7 +124,7 @@ function validateFindings(markdown, errors) {
   for (let index = 1; index < records.length; index += 2) {
     const id = records[index].trim()
     if (!/^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+$/.test(id)) {
-      errors.push(`Invalid finding ID: ${id}. Use an ID such as FAB-01.`)
+      errors.push(`Invalid finding ID: ${id}. Use an ID such as PF-01.`)
     } else if (seen.has(id)) {
       errors.push(`Duplicate finding ID: ${id}.`)
     }
