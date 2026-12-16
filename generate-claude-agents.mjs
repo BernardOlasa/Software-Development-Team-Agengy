@@ -19,6 +19,19 @@ const SIMULATION = { disallowedTools: 'Edit, Write, NotebookEdit, Bash, PowerShe
 // Tools per role (Claude Code only; Codex keeps its own sandbox rules).
 // Roles missing from this table get read-only tools and a warning.
 const toolsByRole = {
+  project_manager: { tools: READ_ONLY },
+  product_owner: { tools: READ_ONLY },
+  solution_architect: { tools: READ_ONLY },
+  ux_designer: { tools: READ_ONLY },
+  ui_designer: { tools: READ_ONLY },
+  frontend_developer: { tools: READ_ONLY },
+  backend_developer: { tools: READ_ONLY },
+  database_engineer: { tools: READ_ONLY },
+  integration_engineer: { tools: READ_ONLY },
+  functional_qa: { tools: READ_ONLY },
+  visual_qa: { tools: READ_ONLY },
+  security_qa: { tools: READ_ONLY },
+  acceptance_reviewer: { tools: READ_ONLY },
   business_architecture: { tools: READ_ONLY },
   developer: { tools: `${READ_ONLY}, Edit, Write, Bash, PowerShell` },
   designer: SIMULATION,

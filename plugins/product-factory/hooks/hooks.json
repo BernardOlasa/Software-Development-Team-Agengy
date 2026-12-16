@@ -1,9 +1,21 @@
 {
-  "description": "Guides the internal return format for Product Development Factory specialists.",
+  "description": "Reserve Product Factory roles for independent execution.",
   "hooks": {
     "SubagentStart": [
       {
-        "matcher": "^(product-factory:)?factory_(business_architecture|competitor|designer|developer|development_intern|documentation_intern|documentation_specialist|economics|experienced_user|generic_customer|git_intern|git_specialist|infrastructure|infrastructure_intern|legal|market_intern|market_logic|new_user|qa|quality_intern|scrum_master|security|skeptical_customer|usability_intern)$",
+        "matcher": "^(product-factory:)?factory_(acceptance_reviewer|backend_developer|business_architecture|competitor|database_engineer|designer|developer|development_intern|documentation_intern|documentation_specialist|economics|experienced_user|frontend_developer|functional_qa|generic_customer|git_intern|git_specialist|infrastructure|infrastructure_intern|integration_engineer|legal|market_intern|market_logic|new_user|product_owner|project_manager|qa|quality_intern|scrum_master|security|security_qa|skeptical_customer|solution_architect|ui_designer|usability_intern|ux_designer|visual_qa)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT; require(require('node:path').join(p, 'scripts', 'briefing-hook.mjs'))\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Agent|Task|spawn_agent)$",
         "hooks": [
           {
             "type": "command",

@@ -1,6 +1,6 @@
 # Software-Development-Team-Agengy
 
-Product Factory coordinates seven delivery teams and two on-demand support teams. The manager works in the main chat, while 24 profiles provide the Scrum Master, specialist, Legal, and Economics roles. Use `$lead-delivery` for delivery work or `$analyze-project` for a project audit. [Workflow](plugins/product-factory/skills/lead-delivery/references/workflow.md) · [Sprint report template](plugins/product-factory/skills/lead-delivery/references/sprint-report.md)
+Product Factory coordinates seven delivery teams and two on-demand support teams. The manager works in the main chat, while 37 profiles provide the Scrum Master, specialist, Legal, and Economics roles. Use `$lead-delivery` for delivery work or `$analyze-project` for a project audit. [Workflow](plugins/product-factory/skills/lead-delivery/references/workflow.md) · [Sprint report template](plugins/product-factory/skills/lead-delivery/references/sprint-report.md)
 
 All specifications, skills, references, profiles, templates, hooks, MCP messages, and reports are written in English for universal reuse. The manager must answer each user in the language used by that user, while preserving technical identifiers and evidence.
 
@@ -14,7 +14,7 @@ All specifications, skills, references, profiles, templates, hooks, MCP messages
 - `$select-workflow`: routes a request to the smallest appropriate workflow.
 - `$review-change`: reviews connected code flow for correctness, safety, load, tests, speed, and unnecessary complexity.
 
-Material delivery now uses an executable orchestration state machine. Run `node plugins/product-factory/scripts/orchestrator.mjs --help` and use its `init`, `dispatch`, `complete`, `approve`, and `advance` commands; a stage cannot advance without its artifacts and explicit user approval.
+Version 0.9.0 runs a separate Node supervisor with read-only Codex CLI workers. Follow the [operator guide](plugins/product-factory/skills/lead-delivery/references/sprint-state.md) for scope, setup, approvals, tests, rejection, recovery and platform limits. The dashboard is a demonstration only.
 
 The shared engineering guardrails combine bounded context selection, design-quality checks, smallest-safe-change reasoning, approval-bound change plans, explicit rollback, and evidence-based review. See [the investigation and adaptation report](docs/plugin-investigation-2026-12-10.md).
 
@@ -92,8 +92,8 @@ node plugins/product-factory/scripts/summary.mjs path/to/report.md --budget 1200
 `-Action Verify` is read-only. It returns JSON with the expected and installed versions, enabled state, Node, and SHA-256 differences in the plugin cache and profiles. Exit code 2 indicates an inconsistency. The file check is independent of the roles exposed in the chat.
 
 1. Open a **new chat** in a test project and confirm that the skills appear. If needed, restart the Codex app to reload resources.
-2. Ask `Use $analyze-project in this project. Do a read-only inspection and delegate one check to factory_quality_intern. Report whether the native profile was used.`
-3. If the role is unavailable, check `-Action Verify` and try a new chat. During the fallback, record the role executed, the limitation, and the effective model when the host reports it.
+2. Ask `Use $analyze-project for a read-only audit. Include quality_intern in support.`
+3. Check the supervisor history for dispatched tickets, evidence and blocked steps.
 4. Call the `get_criteria` tool to confirm the MCP server. Review hook trust in **Settings → Hooks** before testing it. Missing Node, an unavailable profile, and a pending hook are separate failures.
 
 ## Recover the last operation

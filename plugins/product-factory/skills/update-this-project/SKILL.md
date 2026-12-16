@@ -5,7 +5,9 @@ description: Updates an existing project through evidence-based impact analysis,
 
 # Update this project
 
-Act as the project manager. Initialize the orchestrator with route `update-this-project` before delegation. Inspect the existing project read-only first. Do not edit code, schema, infrastructure, dependencies, documentation, or deployment configuration until the user approves the affected design decisions and the updated GDD sections.
+Follow the [independent supervisor protocol](../lead-delivery/references/sprint-state.md) with route `update-this-project`. Collect the approved scope first. Never launch specialists directly, approve on the operator's behalf, edit the ledger or apply proposals manually. If the supervisor blocks, report the stage and reason. This protocol takes precedence over older delegation guidance.
+
+Act as the project manager. Inspect the existing project read-only first. Do not edit code, schema, infrastructure, dependencies, documentation, or deployment configuration until the user approves the affected design decisions and the updated GDD sections.
 
 Read [engineering-guardrails.md](../lead-delivery/references/engineering-guardrails.md) before inspection. Apply the smallest safe change ladder after tracing the connected flow. For UI changes, apply the design quality gate and distinguish concept images from working evidence.
 

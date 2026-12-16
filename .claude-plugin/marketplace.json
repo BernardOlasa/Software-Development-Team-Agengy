@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Product Development Factory plugins for Codex and Claude Code.",
-    "version": "0.8.2"
+    "version": "0.9.0"
   },
   "plugins": [
     {
       "name": "product-factory",
       "description": "Coordinates software delivery with analysis skills, Sprints, bounded context, and summaries.",
-      "version": "0.8.2",
+      "version": "0.9.0",
       "source": "./plugins/product-factory",
       "category": "development",
       "homepage": "https://github.com/BernardOlasa/Software-Development-Team-Agengy"

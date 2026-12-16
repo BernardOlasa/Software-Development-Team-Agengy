@@ -1,6 +1,6 @@
 {
   "name": "Software-Development-Team-Agengy",
-  "interface": { "displayName": "Software-Development-Team-Agengy", "version": "0.8.2" },
+  "interface": { "displayName": "Software-Development-Team-Agengy", "version": "0.9.0" },
   "plugins": [
     {
       "name": "product-factory",

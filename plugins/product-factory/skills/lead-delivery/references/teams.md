@@ -1,5 +1,7 @@
 # Teams
 
+The supervisor schedules project_manager, product_owner and solution_architect for delivery. ux_designer and ui_designer own the visual contract. frontend_developer, backend_developer, database_engineer and integration_engineer implement explicitly assigned files. functional_qa, visual_qa, security_qa and acceptance_reviewer return independent verdicts. scrum_master prepares the final report. Only request additional consulting roles through the plan's support list, using underscores without the factory_ prefix.
+
 The manager and Scrum Master coordinate across teams. Each delivery discipline has an intern. Support teams are consulted only when the scope requires them and do not run by default.
 
 | Team | Specialists | Intern |

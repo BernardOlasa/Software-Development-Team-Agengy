@@ -1,33 +1,12 @@
 import { spawnSync } from 'node:child_process'
-import { createHash, randomUUID } from 'node:crypto'
+import { createHash } from 'node:crypto'
 import {
-  linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, rmdirSync, unlinkSync, writeFileSync
+  mkdtempSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync
 } from 'node:fs'
-import { basename, dirname, join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseArgs } from 'node:util'
 
-const usage = `Usage: node sprint.mjs <execution-directory> <command>
-
-  start --agreement <file.md> --confirmation <approval-reference> [--analysis]
-  status
-  open
-  validate --sprint <number> <report.md>
-  publish --sprint <number> --receipt <message-reference-or-attestation>
-  close --sprint <number>
-
-Record publication only after sending the complete report in the chat.
-The receipt records an operator declaration. The script does not query the chat.
-`
-
-const commands = {
-  start: { files: 0, options: ['agreement', 'confirmation', 'analysis'] },
-  status: { files: 0, options: [] },
-  open: { files: 0, options: [] },
-  validate: { files: 1, options: ['sprint'] },
-  publish: { files: 0, options: ['sprint', 'receipt'] },
-  close: { files: 0, options: ['sprint'] }
-}
+const usage = 'Legacy Sprint writes disabled. Use orchestrator.mjs run. Legacy inspection: node sprint.mjs DIRECTORY status'
 
 const nextAction = {
   'not-started': 'Confirm the agreement with the user and run start.',
@@ -56,35 +35,6 @@ function artifactPath(root, sha256, name) {
 
 function numberedName(number) {
   return `sprint-${String(number).padStart(3, '0')}.md`
-}
-
-// Publishes a complete file without replacing another writer. The hard link
-// reserves the name and publishes the file in one operation, including on NTFS.
-function commitFile(path, bytes) {
-  const temporary = join(dirname(path), `.pending-${randomUUID()}`)
-  try {
-    writeFileSync(temporary, bytes, { flag: 'wx', flush: true })
-    linkSync(temporary, path)
-  } finally {
-    try {
-      unlinkSync(temporary)
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error
-    }
-  }
-}
-
-function saveArtifact(root, name, bytes) {
-  const sha256 = hash(bytes)
-  const file = artifactPath(root, sha256, name)
-  mkdirSync(dirname(file), { recursive: true })
-  try {
-    commitFile(file, bytes)
-  } catch (error) {
-    if (error.code !== 'EEXIST') throw error
-  }
-  assert(hash(readFileSync(file)) === sha256, `Artifact changed: ${file}`)
-  return { file, sha256 }
 }
 
 function verifyArtifact(root, sha256, name) {
@@ -201,7 +151,7 @@ function firstVisibleLine(content) {
   return ''
 }
 
-function validateReport(content, mode, root, sprint) {
+export function validateReport(content, mode, root, sprint) {
   const title = /^# Sprint Report[ \t]+(\d+)(?:[ \t]+\S.*|[·—–:][ \t]*\S.*)?[ \t]*$/
     .exec(firstVisibleLine(content))
   assert(title && Number(title[1]) === sprint,
@@ -224,76 +174,16 @@ function validateReport(content, mode, root, sprint) {
   }
 }
 
-function prepareEvent(type, values, files, state) {
-  if (type === 'open') return { sprint: state.sprints.length + 1 }
-  if (type === 'start') {
-    assert(state.phase === 'not-started', 'The agreement for this execution is already recorded.')
-    assert(filled(values.agreement) && filled(values.confirmation),
-      'Provide the agreement file and the reference of its confirmation.')
-    const content = readFileSync(values.agreement)
-    assert(filled(content.toString('utf8')), 'The agreement file is empty.')
-    const { sha256 } = saveArtifact(state.directory, 'agreement.md', content)
-    return { confirmation: values.confirmation.trim(), mode: values.analysis ? 'analysis' : 'delivery', sha256 }
-  }
-
-  const sprint = Number(values.sprint)
-  assert(/^\d+$/.test(values.sprint ?? '') && Number.isSafeInteger(sprint) && sprint > 0,
-    'Provide the Sprint number with --sprint.')
-  if (type === 'validate') {
-    assert(state.phase === 'open' && state.sprints.at(-1)?.number === sprint,
-      'Only the open Sprint can receive a validated report.')
-    const content = readFileSync(files[0])
-    validateReport(content, state.mode, state.directory, sprint)
-    const { sha256 } = saveArtifact(state.directory, numberedName(sprint), content)
-    return { sprint, sha256 }
-  }
-  if (type === 'publish') {
-    assert(filled(values.receipt), 'Provide the publication with --receipt.')
-    return { sprint, receipt: values.receipt.trim() }
-  }
-  return { sprint }
-}
-
 function run() {
-  const { positionals, values } = parseArgs({
-    allowPositionals: true,
-    options: {
-      help: { type: 'boolean', short: 'h' },
-      agreement: { type: 'string' },
-      confirmation: { type: 'string' },
-      analysis: { type: 'boolean' },
-      sprint: { type: 'string' },
-      receipt: { type: 'string' }
-    }
-  })
-  if (values.help) {
-    process.stdout.write(usage)
-    return
-  }
-  const [dir, command, ...files] = positionals
-  const definition = Object.hasOwn(commands, command) ? commands[command] : undefined
-  assert(filled(dir) && definition && files.length === definition.files &&
-    Object.keys(values).every(option => definition.options.includes(option)), usage.trim())
-  const root = resolve(dir)
-  const events = join(root, 'events')
-  const { state, sequence } = readState(root, events)
-  if (command !== 'status') {
-    const details = prepareEvent(command, values, files, state)
-    const event = { version: 1, sequence, type: command, at: new Date().toISOString(), ...details }
-    applyEvent(state, event)
-    mkdirSync(events, { recursive: true })
-    try {
-      commitFile(join(events, eventName(sequence)), JSON.stringify(event) + '\n')
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error
-      throw new Error('Another action changed the execution during this command. Check status and resume.')
-    }
-  }
+  const [dir,command,...extra]=process.argv.slice(2)
+  assert(filled(dir) && command==='status' && !extra.length,usage)
+  const root=resolve(dir)
+  const { state }=readState(root,join(root,'events'))
   const result = { ...state, currentSprint: state.sprints.at(-1) ?? null, nextAction: nextAction[state.phase] }
   process.stdout.write(JSON.stringify(result, null, 2) + '\n')
 }
 
-try {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) try {
   run()
 } catch (error) {
   process.stderr.write(`${error.message}\n`)

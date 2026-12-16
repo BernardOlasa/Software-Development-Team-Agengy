@@ -5,7 +5,9 @@ description: Reproduces, diagnoses, fixes, and regression-tests a bug with the s
 
 # Fix this bug
 
-Act as the project manager. Initialize the orchestrator with route `fix-this-bug` before delegation. Preserve the original product until the bug is understood. A bug fix may proceed without a complete new-project GDD, but any change to domain rules, entities, schemas, public contracts, security boundaries, infrastructure, update behavior, or budget must be escalated to `update-this-project`.
+Follow the [independent supervisor protocol](../lead-delivery/references/sprint-state.md) with route `fix-this-bug`. Collect the approved scope first. Never launch specialists directly, approve on the operator's behalf, edit the ledger or apply proposals manually. If the supervisor blocks, report the stage and reason. This protocol takes precedence over older delegation guidance.
+
+Act as the project manager. Preserve the original product until the bug is understood. A bug fix may proceed without a complete new-project GDD, but any change to domain rules, entities, schemas, public contracts, security boundaries, infrastructure, update behavior, or budget must be escalated to `update-this-project`.
 
 Read [engineering-guardrails.md](../lead-delivery/references/engineering-guardrails.md) first. Trace the real connected flow before using the smallest safe change ladder. Do not trade away validation, security, accessibility, error handling, or regression evidence for fewer lines.
 

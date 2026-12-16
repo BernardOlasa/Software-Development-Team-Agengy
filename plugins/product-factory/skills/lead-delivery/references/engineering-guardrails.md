@@ -56,7 +56,7 @@ Completion requires a reproducible verification result, not merely a successful 
 
 ## 6. Orchestration enforcement
 
-The manager must create `.product-factory/orchestration.json` with `scripts/orchestrator.mjs` before delegation. A specialist is authorized only by a `dispatch` in the active stage. The dispatch names the role, task, and expected artifact. A specialist without an authorized dispatch must return `blocked`; it must not select a different task. A stage cannot advance until every dispatch is completed, the required artifact exists, and the user explicitly approves the stage. The orchestrator is a workflow guard, not an operating-system sandbox; the host still controls which tools and agent types are available.
+Follow the [independent supervisor protocol](sprint-state.md). Never impersonate the operator or accept a native agent response as a completed ticket.
 
 ## 7. Design quality gate
 

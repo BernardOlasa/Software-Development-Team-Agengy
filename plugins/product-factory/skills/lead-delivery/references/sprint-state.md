@@ -1,20 +1,47 @@
-# Sprint state log
+# Independent Sprint supervisor · 0.9.0
 
-Use Node.js 22+ and the package `scripts/sprint.mjs` on a local filesystem that supports hard links, such as NTFS. Choose a new directory per execution, such as `docs/factory/project-name/task-name`. In a read-only audit, keep the directory and reports outside the audited product. Store the path in the initial report and checkpoints. Concurrent executions need different directories. The portable copy has the script at its root. Preserve only necessary references and evidence, with secrets and personal data redacted.
+Run from the installed plugin directory with Node 22.13+ and an authenticated Codex CLI supporting exec, --ignore-user-config, --ephemeral and read-only sandboxing. Other hosts can use the skills but managed execution requires this CLI. Use Chrome or Edge for visual work. Set PF_BROWSER to its executable if detection fails.
 
-Run the operations below using absolute script and directory paths when necessary.
+## Prepare one Sprint
 
-```text
-node sprint.mjs "<execution>" start --agreement "<agreement.md>" --confirmation "<explicit approval reference>"
-node sprint.mjs "<execution>" status
-node sprint.mjs "<execution>" open
-node sprint.mjs "<execution>" validate --sprint N "<report.md>"
-node sprint.mjs "<execution>" publish --sprint N --receipt "<reference of the message already sent>"
-node sprint.mjs "<execution>" close --sprint N
+Keep the plan outside the product. The manager collects requirements in the user's language and records them in English. Inventory the supplied project, including extracted ZIP files, original screens, fonts, palette, crest, navigation, API behavior and approved deviations. Obtain explicit direction for gaps. Include the actual relevant files. Never substitute a generic interface. Keep credentials, personal data and secrets outside the plan, demo, logs and inputs.
+
+```json
+{
+  "route": "update-this-project",
+  "request": "Preserve the original club identity and add a roster filter.",
+  "criteria": ["Original crest remains visible", "Filtering shows only matching players"],
+  "inputs": ["original.png", "crest.svg", "roster.test.mjs"],
+  "owners": {"frontend_developer": ["index.html"]},
+  "support": ["infrastructure"],
+  "screens": [{"id":"roster","file":"index.html","reference":"original.png","brand":"Keep the crest, navy palette and heading font"}],
+  "demo": "Open index.html as a guest and filter the roster by name.",
+  "test": "roster.test.mjs",
+  "testOwner": "frontend_developer"
+}
 ```
 
-For an audit, add `--analysis` to `start`. Replace `N` with the number returned by `open` or `status`. The script validates the report in the execution mode. Open each Sprint before implementation and publish the archived copy at `currentSprint.report.file`. The receipt is a host reference or a manager attestation based on an observed message, including chat, Sprint, and message ID when available. The script records the manager declaration. Proof that the message appeared in the interface depends on host evidence.
+Use relative forward-slash paths and unique ownership. Existing owned sources are included automatically. Use backend_developer, database_engineer and integration_engineer for their files. Include integration_engineer and contract tests for cross-component changes. Set screens to [] and explain noUI for headless products. For analyze-project, use nonempty inputs, empty owners and screens, and omit test, testOwner and demo. Add support roles such as legal and economics when relevant. Supply reference material for offline analysis.
 
-After interruption, read `status`. If the report was validated and the message is absent or cannot be confirmed, publish the archived report and only then record the receipt. If the message is visible in history, record the reference you observed. Open another Sprint only after this record. If the host shows only the final response, return in a new turn before recording publication and continuing.
+The operator reviews the plan and trusted Node test before starting. The test must exercise the declared criteria and integration contract from process.env.PF_CONTRACT. The supervisor runs it in a staged directory using Node permissions. Use an isolated OS environment for untrusted projects. The test runner and browser are local processes. Only include files approved for transmission to Codex. Each worker gets a separate session, selected files, the shared contract and previous results. Large projects need small scoped Sprints. Text excerpts are limited to 16,000 characters per file. Workers return complete UTF-8 files. Binary writes, deletions, builds and hosted demo provisioning are outside this adapter. UI capture expects rendered local HTML at 1440 by 960. Provide a build export for framework projects.
 
-When files or Node are unavailable, include the ID, confirmed agreement, number, state, pending work, and next action in every chat report. Resume from the published message. Declare manual control.
+## Operate
+
+```text
+node scripts/orchestrator.mjs init ROOT PLAN.json
+node scripts/orchestrator.mjs status ROOT
+node scripts/orchestrator.mjs run ROOT
+node scripts/orchestrator.mjs step ROOT
+```
+
+Use run to resume or step for one stage. The manager presents each decision in the user's language. Only the operator may type the review challenge at their own terminal. Press Enter to pause. To request changes type **reject OWNER REASON** with a listed owner. Review the full contract at GDD item 10 and open each reference and prototype before visual approval. At acceptance inspect the staged files, run the demo, compare final screenshots, verify the test log and inspect all verdicts. Acceptance authorizes applying exactly those proposals after publication. Send the full validated Sprint report to the user before entering its receipt. The receipt is an operator attestation.
+
+A rejection rewinds to the earliest affected owner and invalidates all later decisions. Check failures route to testOwner. Correct the assigned findings and rerun through fresh reviews. A failed process or malformed result leaves the stage pending. Inspect the ticket JSON and rerun. Never edit state to advance. Changed scope or external source drift requires reconciliation and a fresh plan.
+
+The sibling .PROJECT.product-factory directory contains state.json, tickets and staged revisions. Protect this directory. Each execution is one Sprint. Run `node scripts/orchestrator.mjs next ROOT PLAN.json` after closure to archive the previous ledger and begin the next numbered Sprint. Legacy sprint.mjs supports status only. Archive old .product-factory/orchestration.json before starting a new execution. A crash can leave a lock containing a PID. Verify that process has exited before removing only that lock. Resume partial application with run. Individual file replacements are atomic. Keep a version-control backup for rollback.
+
+The terminal challenge prevents accidental approval through ordinary arguments or piped input. A process with the same OS privileges can operate a terminal or rewrite state. Use a separate operator account for stronger separation. Hashes detect drift. The supervisor cannot enforce host-wide tool restrictions or prove a person's identity. Native role hooks depend on host support and trust. The dashboard cannot authorize delivery.
+
+## Operator signature
+
+For signed approvals, set operatorKey to the trusted operator's PEM Ed25519 public key in the plan before initializing. Verify the plan and key independently. Keep the private key on a separate trusted device. At each gate review the material and sign the displayed 64 ASCII characters without a newline, for example with OpenSSL 3 using `openssl pkeyutl -sign -rawin -inkey operator.pem -in challenge.txt -out signature.bin` followed by `openssl base64 -A -in signature.bin`. Paste only the base64 signature. The challenge binds the execution, plan, baseline, current results, decision, history length and any publication receipt. Protect the supervisor and ledger from modification independently.
