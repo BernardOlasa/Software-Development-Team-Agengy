@@ -1,3 +1,5 @@
+import { assignment } from './company.mjs'
+import { invoke } from './providers.mjs'
 import { spawnSync } from 'node:child_process'
 import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -26,8 +28,18 @@ export function capture(file) {
   const r=spawnSync(browser,['--headless','--disable-gpu','--disable-background-networking','--no-first-run',
     '--host-resolver-rules=MAP * ~NOTFOUND','--user-data-dir='+profile,'--window-size=1440,960',
     '--screenshot='+image,pathToFileURL(file).href],{windowsHide:true,timeout:30000})
-  check(r.status===0 && existsSync(image),'Browser capture failed')
-  return proof(image)
+  // Edge can return from its launcher while the renderer is still writing.
+  const deadline=Date.now()+10000
+  const signal=new Int32Array(new SharedArrayBuffer(4))
+  while (r.status===0 && Date.now()<deadline) {
+    try {
+      if (readFileSync(image).subarray(-8).toString('hex')==='49454e44ae426082') return proof(image)
+    } catch (error) {
+      if (!['ENOENT','EBUSY','EPERM'].includes(error.code)) throw error
+    }
+    Atomics.wait(signal,0,0,100)
+  }
+  check(false,'Browser capture failed ('+r.status+'): '+(r.error?.message??r.stderr?.toString().slice(-350)))
 }
 function proof(file) {
   const data=readFileSync(file)
@@ -65,7 +77,7 @@ export function worker(s) {
   }
   if (role==='ui_designer') format.prototypes=s.plan.screens.map(x=>({id:x.id,html:'complete HTML document',tokens:'visual contract'}))
   if (role==='scrum_master') format.report='Fill the template. Use exactly # Sprint Report '+String(s.number??1).padStart(3,'0')+' as first line. Preserve headings and field names.\n'+template('sprint-report').replace('# Sprint Report','# Sprint Report '+String(s.number??1).padStart(3,'0'))
-  if (reviews.includes(role)) Object.assign(format,{verdict:'APPROVED or REJECTED',checks:s.plan.criteria.map(id=>({id,pass:true,evidence:'observed facts'})),findings:[]})
+  if (reviews.includes(role) || (role==='integration_engineer' && !s.plan.owners[role])) Object.assign(format,{verdict:'APPROVED or REJECTED',checks:s.plan.criteria.map(id=>({id,pass:true,evidence:'observed facts'})),findings:[]})
   if (s.plan.owners[role]) format.files=s.plan.owners[role].map(path=>({path,content:'full UTF-8 content'}))
   const images=role==='ui_designer'?s.plan.screens.map(x=>safe(cwd,x.reference)):
     ['frontend_developer','visual_qa','acceptance_reviewer'].includes(role)?
@@ -77,7 +89,8 @@ export function worker(s) {
     profile,'Return format overrides profile formatting. Replace placeholder values. For REJECTED supply findings [{id, severity (low/medium/high/critical), owner, reason, evidence}] using owners '+owners(s).join(', '),
     'Image order: reference and prototype per screen, then delivered images if available.',
     'Use these inline source files for static inspection. Do not invoke tools if sufficient.',
-    JSON.stringify({plan:s.plan,pending:s.pending,upstream,format,
+    'Your department owns the assigned decision. Cite upstream evidence. Consultations are advisory. Report risks and hand off a concrete recommendation to the next owner. If assigned integration without files, inspect cross-component compatibility and return REJECTED findings to the implementing owners for gaps.',
+    JSON.stringify({assignment:assignment(s),plan:s.plan,pending:s.pending,upstream,format,
       previousProposal:s.pending.some(x=>x.owner===role)?s.history.findLast(x=>x.stage===role && x.type==='completed')?.result:undefined,source:Object.fromEntries(
       Object.keys(s.baseline).filter(f=>s.baseline[f]!==null && /\.(?:[cm]?[jt]sx?|json|md|html|css|py|txt|sql|cs|go|rs)$/i.test(f))
       .map(f=>[f,readFileSync(safe(cwd,f),'utf8').slice(0,16000)])),
@@ -85,10 +98,7 @@ export function worker(s) {
     role==='solution_architect'?template('general-design-document'):''
   ].join('\n')
   const output=join(directory(s.root),s.ticket+'.json')
-  const r=spawnSync('codex',['exec','--ignore-user-config','--ephemeral','--sandbox','read-only','--skip-git-repo-check',
-    '-o',output,...images.flatMap(x=>['-i',x]),'-'],{cwd,input:prompt,encoding:'utf8',windowsHide:true,timeout:600000,maxBuffer:16*1024*1024})
-  check(r.status===0,'Worker failed: '+(r.error?.message??r.stderr?.slice(-600)))
-  const result=JSON.parse(readFileSync(output,'utf8'))
+  const result=invoke(s.host??'codex',{cwd,output,prompt,images})
   check(!result.blocked,'Blocked: '+result.blocked)
   return result
 }

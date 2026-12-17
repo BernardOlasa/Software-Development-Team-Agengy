@@ -10,7 +10,7 @@ import { verify, preview, capture } from './workers.mjs'
 
 function fixture() {
   const root=mkdtempSync(join(tmpdir(),'factory-'))
-  const p={route:'start-new-project',request:'Preserve the Niteroiense identity',criteria:['Original crest and blue background'],
+  const p={host:'codex',route:'start-new-project',request:'Preserve the Niteroiense identity',criteria:['Original crest and blue background'],
     screens:[{id:'home',file:'home.html',reference:'original.png',brand:'Niteroiense blue'}],
     test:'accept.test.mjs',testOwner:'frontend_developer',demo:'Open home.html as a guest',
     inputs:['original.png','accept.test.mjs'],owners:{frontend_developer:['home.html'],backend_developer:['api.mjs']}}
@@ -29,7 +29,7 @@ function response(s) {
   if(role==='ui_designer') r.prototypes=[{id:'home',html,tokens:'blue'}]
   if(role==='frontend_developer') r.files=[{path:'home.html',content:html}]
   if(role==='backend_developer') r.files=[{path:'api.mjs',content:"export const name='Niteroiense'"}]
-  if(role.endsWith('_qa') || role==='acceptance_reviewer') Object.assign(r,{verdict:'APPROVED',checks:[{id:s.plan.criteria[0],pass:true,evidence:'Observed original colors'}],findings:[]})
+  if(role==='integration_engineer' || role.endsWith('_qa') || role==='acceptance_reviewer') Object.assign(r,{verdict:'APPROVED',checks:[{id:s.plan.criteria[0],pass:true,evidence:'Observed original colors'}],findings:[]})
   return r
 }
 function until(s,target) {
@@ -172,4 +172,29 @@ test('apply requires a receipt and is resumable from a staged snapshot',()=>{
   const next=run('orchestrator.mjs','next',root,join(root,'plan.json'))
   assert.equal(next.status,0,next.stderr)
   assert.equal(JSON.parse(next.stdout).number,2)
+})
+
+test('integration review returns cross-component gaps to the implementation owner',()=>{
+  const {root,p}=fixture(),s=create(root,p)
+  until(s,'integration_engineer')
+  assert.ok(!p.owners.integration_engineer)
+  assert.throws(()=>receive(s,{...response(s),verdict:undefined}),/QA gate/)
+  receive(s,{...response(s),verdict:'REJECTED',findings:[finding('frontend_developer')]})
+  assert.equal(current(s),'frontend_developer')
+  assert.equal(s.history.at(-1).targetDepartment,'engineering')
+  assert.ok(!s.results.backend_developer)
+  assert.ok(!s.results.checks)
+})
+test('a 0.9.0 ledger stays on Codex and can be inspected without rewriting the execution',()=>{
+  const {root,p}=fixture(),s=create(root,p),dir=directory(root)
+  mkdirSync(dir)
+  delete s.host
+  delete s.plan.host
+  s.version='0.9.0'
+  const data=JSON.stringify({s,digest:hash(JSON.stringify(s))})
+  writeFileSync(join(dir,'state.json'),data)
+  const result=run('orchestrator.mjs','status',root)
+  assert.equal(result.status,0,result.stderr)
+  assert.equal(JSON.parse(result.stdout).host,'codex')
+  assert.equal(readFileSync(join(dir,'state.json'),'utf8'),data)
 })

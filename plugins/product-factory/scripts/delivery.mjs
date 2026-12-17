@@ -1,3 +1,5 @@
+import { consultations, departmentOf } from './company.mjs'
+import { hosts } from './providers.mjs'
 import { createHash, randomUUID, createPublicKey, verify } from 'node:crypto'
 import { existsSync, readFileSync, realpathSync, lstatSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { join, dirname, basename } from 'node:path'
@@ -50,6 +52,7 @@ export function create(root,p) {
   if (p.operatorKey!==undefined) check(filled(p.operatorKey) && p.operatorKey.startsWith('-----BEGIN PUBLIC KEY-----') &&
     createPublicKey(p.operatorKey).asymmetricKeyType==='ed25519','Require an Ed25519 public key')
   check(routes.includes(p.route) && filled(p.request) && unique(p.criteria) && p.criteria.length,'Invalid scope')
+  check(hosts.includes(p.host), 'Select a worker host explicitly: codex, claude or antigravity')
   const audit = p.route==='analyze-project'
   check(Array.isArray(p.screens) && unique(p.inputs) && p.owners && typeof p.owners==='object','Missing scope')
   const roles = Object.keys(p.owners)
@@ -67,18 +70,18 @@ export function create(root,p) {
         p.inputs.includes(x.reference) && /\.png$/i.test(x.reference) && filled(x.brand),'Invalid screen or missing reference')
     }
   }
-  const flow = ['project_manager','scope',...p.support??[],'product_owner']
+  const flow = ['project_manager','scope',...consultations(p),'product_owner']
   if (!audit) {
     flow.push('solution_architect', ...sections.map((_,i)=>'gdd-'+(i+1)))
     if (p.screens.length) flow.push('ux_designer','ui_designer',...p.screens.map(x=>'visual-'+x.id))
-    flow.push(...makers.filter(r=>roles.includes(r)), 'checks',...reviews.filter(r=>r!=='visual_qa'||p.screens.length),'accept')
+    flow.push(...makers.filter(r=>roles.includes(r) || (r==='integration_engineer' && roles.length>1)), 'checks',...reviews.filter(r=>r!=='visual_qa'||p.screens.length),'accept')
   } else flow.push('functional_qa','security_qa','acceptance_reviewer','accept')
   flow.push('scrum_master','publish',...audit?[]:['apply'],'closed')
-  return {version:'0.9.0',id:randomUUID(),root:realpathSync(root),plan:p,baseline:snapshot(root,p),flow,index:0,results:{},history:[],pending:[]}
+  return {version:'0.10.0',host:p.host,id:randomUUID(),root:realpathSync(root),plan:p,baseline:snapshot(root,p),flow,index:0,results:{},history:[],pending:[]}
 }
 export const current = s=>s.flow[s.index]
 export function event(s,type,data={}) {
-  s.history.push({at:new Date().toISOString(),stage:current(s),type,...data})
+  s.history.push({at:new Date().toISOString(),stage:current(s),department:departmentOf(current(s)),type,...data})
 }
 export function advance(s,result) {
   const role=current(s)
@@ -88,14 +91,14 @@ export function advance(s,result) {
   s.index++
 }
 export function owners(s) {
-  return s.flow.slice(0,s.index).filter(r=>[...makers,'project_manager','product_owner','solution_architect','ux_designer','ui_designer'].includes(r))
+  return s.flow.slice(0,s.index).filter(r=>consultations(s.plan).includes(r) || [...makers,'project_manager','product_owner','solution_architect','ux_designer','ui_designer'].includes(r))
 }
 export function reject(s,findings) {
   check(Array.isArray(findings) && findings.length && unique(findings.map(x=>x.id)) &&
     findings.every(x=>owners(s).includes(x.owner) && ['low','medium','high','critical'].includes(x.severity)
       && filled(x.reason) && filled(x.evidence)),'Missing or invalid finding')
   const target = Math.min(...findings.map(x=>s.flow.indexOf(x.owner)))
-  event(s,'REJECTED',{findings,target:s.flow[target]})
+  event(s,'REJECTED',{findings,target:s.flow[target],targetDepartment:departmentOf(s.flow[target])})
   s.pending.push(...findings)
   for (const stage of s.flow.slice(target)) delete s.results[stage]
   s.index=target
@@ -114,11 +117,11 @@ export function receive(s,r) {
       (c.schema?.type==='object' && Object.keys(c.schema.properties??{}).length || (c.schema?.openapi && Object.keys(c.schema.paths??{}).length)),'Incomplete contract')
     r.digest=hash(JSON.stringify(c))
   }
-  if (files.length || reviews.includes(role) && s.results.solution_architect) {
+  if (role==='integration_engineer' || files.length || reviews.includes(role) && s.results.solution_architect) {
     check(r.contractHash===s.results.solution_architect.digest,'Stale contract')
   }
   if (role==='ui_designer') check(Array.isArray(r.prototypes) && p.screens.every(x=>r.prototypes.some(y=>y.id===x.id && /<html\b/i.test(y.html) && filled(y.tokens))), 'Missing prototype')
-  if (reviews.includes(role)) {
+  if (reviews.includes(role) || (role==='integration_engineer' && !files.length)) {
     check(Array.isArray(r.findings),'Missing verdict details')
     if (r.verdict==='REJECTED') return reject(s,r.findings)
     check(r.verdict==='APPROVED' && !r.findings.length && Array.isArray(r.checks) &&

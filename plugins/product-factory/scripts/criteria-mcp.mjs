@@ -1,3 +1,4 @@
+import { departments } from './company.mjs'
 import { createInterface } from 'node:readline'
 
 const supportedVersions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
@@ -20,6 +21,13 @@ const tool = {
     additionalProperties: false
   },
   annotations: { readOnlyHint: true, openWorldHint: false }
+}
+
+const company = {
+  name: 'get_company',
+  description: 'List departments, leads, responsibilities and specialist roles.',
+  inputSchema: { type:'object', properties:{}, additionalProperties:false },
+  annotations: { readOnlyHint:true, openWorldHint:false }
 }
 
 function respond(payload) {
@@ -46,8 +54,12 @@ function handleRequest({ id, method, params }) {
     case 'ping':
       return respond({ id, result: {} })
     case 'tools/list':
-      return respond({ id, result: { tools: [tool] } })
+      return respond({ id, result: { tools: [tool, company] } })
     case 'tools/call': {
+      if (params?.name === company.name) {
+        if (Object.keys(params.arguments??{}).length) return error(id,-32602,'No arguments expected')
+        return respond({id,result:{content:[{type:'text',text:JSON.stringify(departments)}]}})
+      }
       if (params?.name !== tool.name) return error(id, -32602, 'Unknown tool')
 
       const args = params.arguments ?? {}

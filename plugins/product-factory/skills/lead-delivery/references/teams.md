@@ -1,20 +1,27 @@
-# Teams
+# Company departments
 
-The supervisor schedules project_manager, product_owner and solution_architect for delivery. ux_designer and ui_designer own the visual contract. frontend_developer, backend_developer, database_engineer and integration_engineer implement explicitly assigned files. functional_qa, visual_qa, security_qa and acceptance_reviewer return independent verdicts. scrum_master prepares the final report. Only request additional consulting roles through the plan's support list, using underscores without the factory_ prefix.
+The project manager is the single contact for the customer. Use get_company or run `node scripts/orchestrator.mjs company` for the full role directory. At intake show which departments will work, who owns each output, and which decisions require the customer. Use the customer’s language. At every checkpoint report the current owner, evidence, blockers and next handoff. Never represent an available profile as an executed assignment.
 
-The manager and Scrum Master coordinate across teams. Each delivery discipline has an intern. Support teams are consulted only when the scope requires them and do not run by default.
-
-| Team | Specialists | Intern |
+| Department | Lead | Responsibility |
 | --- | --- | --- |
-| Development | `business-architecture`, `developer`, `designer` | `development-intern` |
-| Quality | `security`, `qa` | `quality-intern` |
-| Usability and adoption | `new-user`, `experienced-user`, `skeptical-customer`, `generic-customer` | `usability-intern` |
-| Infrastructure | `infrastructure` | `infrastructure-intern` |
-| Market logic | `market-logic`, `competitor` | `market-intern` |
-| Git | `git-specialist` | `git-intern` |
-| Documentation | `documentation-specialist` | `documentation-intern` |
-| Legal support | `legal` | — |
-| Economics support | `economics` | — |
+| Management | project_manager | Scope, dependencies, escalations and Scrum Master reporting |
+| Product | product_owner | Requirements, flows and acceptance criteria |
+| Design | ux_designer | Journey, brand, prototypes and accessibility |
+| Engineering | solution_architect | Architecture, contracts, data, implementation and integration |
+| Quality | functional_qa | Independent functional, visual and acceptance verdicts |
+| Security | security_qa | Security and authorization review |
+| Infrastructure | infrastructure | Hosting and operations |
+| Release | git_specialist | History and rollback readiness |
+| Documentation | documentation_specialist | Accuracy of documentation |
+| Research | market_logic | Adoption, market and competition |
+| Legal | legal | Jurisdiction and legal risks |
+| Finance | economics | Costs, forecasts and budget |
+
+## Intake and handoffs
+
+Record applicable signals in the plan's needs array. Map privacy, jurisdiction and contracts to Legal, budget and pricing to Finance, hosting and deployment to Infrastructure, release to Release, documentation to Documentation, market and adoption to Research, and permissions to Security. Use the separate support array for additional specialist IDs without the factory_ prefix. Duplicate requests run once. An omitted need does not trigger keyword inference. Include all work in the scope reviewed by the operator.
+
+Consultants report before Product consolidates requirements. They cannot edit files. Engineering assigns a single owner per path. Two or more implementing roles automatically trigger integration review if there is no explicit integration writer. An integration writer implements the agreed files and independent QA checks them. A returning finding names its responsible owner and invalidates all later outputs. Each dispatch records the department, accountable lead, ticket, approved files, open finding IDs and upstream artifact hashes. Use status for the live board. Only the operator accepts a delivery.
 
 Activate Competitor to challenge task comparisons with external evidence and Skeptical Customer to test retention of the previous system. Use generic customers as independent simulations with different personas and goals. Git reviews local history and supplied remediation evidence. Documentation compares existing materials with implementation.
 

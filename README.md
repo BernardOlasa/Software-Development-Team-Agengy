@@ -1,6 +1,6 @@
 # Software-Development-Team-Agengy
 
-Product Factory coordinates seven delivery teams and two on-demand support teams. The manager works in the main chat, while 37 profiles provide the Scrum Master, specialist, Legal, and Economics roles. Use `$lead-delivery` for delivery work or `$analyze-project` for a project audit. [Workflow](plugins/product-factory/skills/lead-delivery/references/workflow.md) · [Sprint report template](plugins/product-factory/skills/lead-delivery/references/sprint-report.md)
+Product Factory operates as a software company with 12 departments and 37 specialist profiles. The project manager coordinates scope, accountable owners, evidence and rework. [Department directory](plugins/product-factory/skills/lead-delivery/references/teams.md). Use `$lead-delivery` for delivery work or `$analyze-project` for a project audit. [Workflow](plugins/product-factory/skills/lead-delivery/references/workflow.md) · [Sprint report template](plugins/product-factory/skills/lead-delivery/references/sprint-report.md)
 
 All specifications, skills, references, profiles, templates, hooks, MCP messages, and reports are written in English for universal reuse. The manager must answer each user in the language used by that user, while preserving technical identifiers and evidence.
 
@@ -14,7 +14,7 @@ All specifications, skills, references, profiles, templates, hooks, MCP messages
 - `$select-workflow`: routes a request to the smallest appropriate workflow.
 - `$review-change`: reviews connected code flow for correctness, safety, load, tests, speed, and unnecessary complexity.
 
-Version 0.9.0 runs a separate Node supervisor with read-only Codex CLI workers. Follow the [operator guide](plugins/product-factory/skills/lead-delivery/references/sprint-state.md) for scope, setup, approvals, tests, rejection, recovery and platform limits. The dashboard is a demonstration only.
+Version 0.10.0 runs an independent Node supervisor. Every new plan must specify `host` as `codex`, `claude` or `antigravity`. Each requires its own signed-in CLI on PATH. The supervisor never switches providers on failure. Existing 0.9.0 executions retain Codex. Use `node plugins/product-factory/scripts/orchestrator.mjs company` or the read-only MCP tool `get_company` to inspect departments. Follow the [operator guide](plugins/product-factory/skills/lead-delivery/references/sprint-state.md) for scope, setup, approvals, tests, rejection, recovery and platform limits. The dashboard is a demonstration only.
 
 The shared engineering guardrails combine bounded context selection, design-quality checks, smallest-safe-change reasoning, approval-bound change plans, explicit rollback, and evidence-based review. See [the investigation and adaptation report](docs/plugin-investigation-2026-12-10.md).
 
@@ -40,7 +40,7 @@ agy plugin install https://github.com/BernardOlasa/Software-Development-Team-Age
 agy plugin list
 ```
 
-The Antigravity manifest is `.antigravity-plugin/plugin.json`. It exposes the skills under `plugins/product-factory/skills`. After installation, start a new conversation or reload skills, then use `/start-new-project`, `/update-this-project`, or `/fix-this-bug`.
+Antigravity uses the seven shared skills and the supervisor loads all 37 profiles directly. Native agent registration and native hooks are not required on this host. The Antigravity manifest is `.antigravity-plugin/plugin.json`. It exposes the skills under `plugins/product-factory/skills`. After installation, start a new conversation or reload skills, then use `/start-new-project`, `/update-this-project`, or `/fix-this-bug`.
 
 ### Codex
 
@@ -100,4 +100,4 @@ node plugins/product-factory/scripts/summary.mjs path/to/report.md --budget 1200
 
 To revert the last installation or unblock an interrupted operation, run `& .\manage.ps1 -Action Recover` with the same directories. Recovery uses the previous snapshot through the CLI, restores the profiles changed by the installer, and preserves later edits. For a first installation that failed, recovery removes the installation the operation started and restores the previous catalog link, if there was one.
 
-If a profile was edited after the update, recovery stops before replacing it. Keep the edit outside the agents folder and repeat the command. If the CLI reports a cache in use, close the app and the sessions using it before retrying. Keep the snapshot directory while it is linked in Codex. Open a new chat after recovery and validate the skills, the MCP server, and a native profile.
+If a profile was edited after the update, recovery stops before replacing it. Keep the edit outside the agents folder and repeat the command. If the CLI reports a cache in use, close the app and the sessions using it before retrying. Keep the snapshot directory while it is linked in Codex. Open a new chat after recovery and validate the skills, the MCP server, and the company directory.

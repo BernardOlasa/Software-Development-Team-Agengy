@@ -1,3 +1,4 @@
+import { assignment, board, departments } from './company.mjs'
 import { existsSync, mkdirSync, readFileSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
@@ -7,12 +8,12 @@ import { worker, preview, verify } from './workers.mjs'
 import { validateReport } from './sprint.mjs'
 
 const [command,root,plan,...extra]=process.argv.slice(2)
-const usage='node orchestrator.mjs init ROOT PLAN.json | next ROOT PLAN.json | status ROOT | run ROOT | step ROOT'
+const usage='node orchestrator.mjs company | init ROOT PLAN.json | next ROOT PLAN.json | status ROOT | run ROOT | step ROOT'
 const json=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
 const digest=x=>hash(JSON.stringify(x))
 
 function guard(s) {
-  check(s.version==='0.9.0' && s.root===realpathSync(root),'Unexpected project')
+  check(['0.9.0','0.10.0'].includes(s.version) && s.root===realpathSync(root),'Unexpected project')
   const files=snapshot(root,s.plan)
   for (const [file,value] of Object.entries(files)) {
     check(value===s.baseline[file] || s.applying && s.applying[file]===value,'Project changed: '+file)
@@ -22,13 +23,13 @@ function guard(s) {
   }
 }
 function show(s) {
-  console.log(JSON.stringify({version:s.version,execution:s.id,number:s.number??1,stage:current(s),sprint:current(s)==='closed'?'closed':s.results.publish?'publishing':
+  console.log(JSON.stringify({version:s.version,host:s.host??'codex',departments:board(s),execution:s.id,number:s.number??1,stage:current(s),sprint:current(s)==='closed'?'closed':s.results.publish?'publishing':
     s.results.accept?'accepted':s.results.scope?'open':'planning',pending:s.pending,history:s.history.length,
     state:join(directory(root),'state.json'),demo:s.results.checks?.dir,report:s.results.scrum_master?.report},null,2))
 }
 function review(s) {
   const role=current(s),r=s.results
-  if(role==='scope') return {plan:s.plan,manager:r.project_manager}
+  if(role==='scope') return {plan:s.plan,host:s.host??'codex',departments:board(s),manager:r.project_manager}
   if(role.startsWith('gdd-')) return {section:r.solution_architect.gdd[Number(role.slice(4))-1],
     contract:role==='gdd-10'?r.solution_architect.contract:undefined}
   if(role.startsWith('visual-')) {
@@ -89,6 +90,7 @@ function runChecks(s) {
   }
 }
 async function main() {
+  if (command==='company') return console.log(JSON.stringify(departments,null,2))
   if (command==='--help') return console.log(usage)
   check(['init','next','status','step','run'].includes(command) && root && !!plan===['init','next'].includes(command) && !extra.length,usage)
   const dir=directory(root),file=join(dir,'state.json'),lock=join(dir,'lock')
@@ -127,7 +129,7 @@ async function main() {
       else if(role==='checks') runChecks(s)
       else {
         s.ticket=randomUUID()
-        event(s,'dispatch',{ticket:s.ticket})
+        event(s,'dispatch',{ticket:s.ticket,host:s.host??'codex',assignment:assignment(s)})
         save()
         const result=worker(s)
         if(role==='scrum_master') validateReport(result.report,s.plan.route==='analyze-project'?'analysis':'delivery',dir,s.number??1)
